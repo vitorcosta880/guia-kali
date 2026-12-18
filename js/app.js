@@ -221,6 +221,10 @@ async function rotear() {
   window.scrollTo(0, 0);
 }
 
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
 window.addEventListener('hashchange', rotear);
 mostrarAviso();
 rotear();

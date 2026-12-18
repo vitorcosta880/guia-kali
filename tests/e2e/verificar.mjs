@@ -98,7 +98,7 @@ try {
   if (process.argv.includes('--offline')) {
     await etapa('funciona offline depois da primeira visita', async () => {
       await page.goto(base);
-      await page.evaluate(() => navigator.serviceWorker.ready);
+      await page.evaluate(() => Promise.race([navigator.serviceWorker.ready, new Promise((_, n) => setTimeout(() => n(new Error('service worker não registrado')), 5000))]));
       await page.reload();
       await ctx.setOffline(true);
       await page.goto(base + '#/capitulo/terminal');
