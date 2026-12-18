@@ -641,5 +641,57 @@
       "correta": 1,
       "explicacao": "Testar sem autorização é crime; use DVWA, Juice Shop ou o Metasploitable."
     }
+  ],
+  "senhas": [
+    {
+      "pergunta": "Qual a diferença entre ataque online e offline?",
+      "opcoes": [
+        "Online testa senhas num serviço no ar; offline quebra hashes na sua máquina",
+        "Offline precisa de internet",
+        "Não há diferença"
+      ],
+      "correta": 0,
+      "explicacao": "Online vai pela rede e faz barulho; offline roda local e é silencioso, mas precisa dos hashes."
+    },
+    {
+      "pergunta": "Por que não se 'descriptografa' um hash?",
+      "opcoes": [
+        "Porque o hash é secreto",
+        "Porque a função não se desfaz; você adivinha a senha e compara",
+        "Porque o hash não tem senha"
+      ],
+      "correta": 1,
+      "explicacao": "Você testa senhas, faz o hash de cada uma e vê qual bate."
+    },
+    {
+      "pergunta": "O que é a rockyou.txt?",
+      "opcoes": [
+        "Um vírus",
+        "Uma lista de milhões de senhas reais vazadas",
+        "Um tipo de hash"
+      ],
+      "correta": 1,
+      "explicacao": "É a wordlist padrão do Kali, de um vazamento de 2009."
+    },
+    {
+      "pergunta": "Qual ferramenta usa a GPU para quebrar hashes mais rápido?",
+      "opcoes": [
+        "hydra",
+        "hashcat",
+        "unshadow"
+      ],
+      "correta": 1,
+      "explicacao": "O hashcat usa a placa de vídeo; o hydra é para ataque online."
+    },
+    {
+      "pergunta": "Qual defesa protege contra ataque online de senha?",
+      "opcoes": [
+        "Bloquear a conta após algumas tentativas",
+        "Usar MD5",
+        "Esconder a porta"
+      ],
+      "correta": 0,
+      "explicacao": "Limite de tentativas e 2FA barram a força bruta online."
+    }
   ]
 }

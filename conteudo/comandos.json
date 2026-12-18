@@ -68,5 +68,10 @@
   {"comando": "gobuster dir", "descricao": "Descobre pastas e arquivos escondidos de um site", "exemplo": "gobuster dir -u http://localhost:3000 -w /usr/share/wordlists/dirb/common.txt", "categoria": "Web"},
   {"comando": "sqlmap --batch", "descricao": "Testa e explora injeção de SQL de forma automática", "exemplo": "sqlmap -u \"http://192.168.56.101/page.php?id=1\" --batch --dbs", "categoria": "Web"},
   {"comando": "burpsuite", "descricao": "Abre o Burp Suite, o proxy para testar aplicações web", "exemplo": "burpsuite &", "categoria": "Web"},
-  {"comando": "docker run juice-shop", "descricao": "Sobe o OWASP Juice Shop, um site vulnerável para treino", "exemplo": "sudo docker run --rm -p 3000:3000 bkimminich/juice-shop", "categoria": "Web"}
+  {"comando": "docker run juice-shop", "descricao": "Sobe o OWASP Juice Shop, um site vulnerável para treino", "exemplo": "sudo docker run --rm -p 3000:3000 bkimminich/juice-shop", "categoria": "Web"},
+  {"comando": "hydra", "descricao": "Testa senhas contra um serviço no ar (SSH, FTP, web)", "exemplo": "hydra -l msfadmin -P /usr/share/wordlists/rockyou.txt ssh://192.168.56.101 -t 4", "categoria": "Senhas"},
+  {"comando": "unshadow", "descricao": "Junta /etc/passwd e /etc/shadow no formato do John", "exemplo": "sudo unshadow /etc/passwd /etc/shadow > hashes.txt", "categoria": "Senhas"},
+  {"comando": "john --rules", "descricao": "Quebra hashes criando variações das palavras da lista", "exemplo": "john --wordlist=/usr/share/wordlists/rockyou.txt --rules hashes.txt", "categoria": "Senhas"},
+  {"comando": "hashcat -m", "descricao": "Quebra hashes de um tipo específico usando a GPU", "exemplo": "hashcat -m 1800 hashes.txt /usr/share/wordlists/rockyou.txt", "categoria": "Senhas"},
+  {"comando": "hashid", "descricao": "Tenta descobrir o tipo de um hash", "exemplo": "hashid '$1$xyz$abc'", "categoria": "Senhas"}
 ]
