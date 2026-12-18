@@ -1,0 +1,43 @@
+{
+  "o-que-e": [
+    {"pergunta": "O Kali Linux é baseado em qual distribuição?", "opcoes": ["Ubuntu", "Debian", "Fedora", "Arch"], "correta": 1, "explicacao": "O Kali é baseado no Debian Testing."},
+    {"pergunta": "O que significa o Kali ser rolling release?", "opcoes": ["Precisa reinstalar a cada versão", "Recebe atualizações contínuas sem reinstalar", "Só funciona em nuvem"], "correta": 1, "explicacao": "Rolling release recebe atualizações contínuas: basta rodar apt full-upgrade."},
+    {"pergunta": "Desde a versão 2020.1, qual é o usuário padrão do Kali?", "opcoes": ["root", "admin", "kali"], "correta": 2, "explicacao": "O padrão passou a ser o usuário comum kali, com sudo para tarefas administrativas."}
+  ],
+  "etica": [
+    {"pergunta": "Quando é permitido usar as ferramentas do Kali contra um sistema?", "opcoes": ["Sempre que for só para aprender", "Quando o sistema é seu ou há autorização por escrito do dono", "Quando o sistema está em rede pública"], "correta": 1, "explicacao": "Só em sistemas seus ou com autorização por escrito, com escopo definido."},
+    {"pergunta": "Qual artigo do Código Penal trata da invasão de dispositivo informático?", "opcoes": ["Art. 154-A", "Art. 171", "Art. 121"], "correta": 0, "explicacao": "O art. 154-A foi incluído pela Lei 12.737/2012."},
+    {"pergunta": "Você encontrou uma falha num site por acaso. O que fazer?", "opcoes": ["Explorar para provar", "Publicar nas redes", "Avisar o dono de forma responsável, sem explorar"], "correta": 2, "explicacao": "Divulgação responsável: avisar o dono sem explorar a falha."}
+  ],
+  "instalar": [
+    {"pergunta": "Qual forma de instalação é a mais indicada para começar?", "opcoes": ["Dual boot", "Máquina virtual", "Nuvem"], "correta": 1, "explicacao": "A VM é isolada, permite snapshots e não mexe no sistema principal."},
+    {"pergunta": "Por que conferir o hash SHA256 da imagem baixada?", "opcoes": ["Para deixar o download mais rápido", "Para garantir que o arquivo não foi corrompido nem alterado", "Para ativar a licença"], "correta": 1, "explicacao": "O hash confirma que o arquivo é exatamente o publicado pelo site oficial."},
+    {"pergunta": "Para auditar Wi-Fi dentro de uma VM você normalmente precisa de:", "opcoes": ["Um adaptador Wi-Fi USB compatível", "Mais memória RAM", "Nada, funciona direto"], "correta": 0, "explicacao": "A VM não acessa a placa Wi-Fi do host diretamente; usa-se um adaptador USB repassado para ela."}
+  ],
+  "vm": [
+    {"pergunta": "Qual é a senha padrão das imagens prontas do Kali?", "opcoes": ["toor", "kali", "admin"], "correta": 1, "explicacao": "Usuário kali e senha kali. Troque com passwd logo no início."},
+    {"pergunta": "Para que serve o snapshot da VM?", "opcoes": ["Tirar print da tela", "Salvar um ponto para voltar se algo quebrar", "Acelerar a VM"], "correta": 1, "explicacao": "O snapshot guarda o estado da VM para restaurar depois."},
+    {"pergunta": "Que tipo de rede usar para isolar o laboratório?", "opcoes": ["Bridge", "Rede Interna ou Host-only", "Qualquer uma"], "correta": 1, "explicacao": "Rede Interna/Host-only mantém o alvo vulnerável longe da sua rede real e da internet."}
+  ],
+  "primeiros-passos": [
+    {"pergunta": "Qual sequência atualiza o Kali?", "opcoes": ["sudo apt update && sudo apt full-upgrade -y", "sudo kali update", "apt install update"], "correta": 0, "explicacao": "apt update atualiza a lista; full-upgrade instala as atualizações."},
+    {"pergunta": "Qual metapacote instala todas as ferramentas do Kali?", "opcoes": ["kali-linux-default", "kali-tools-top10", "kali-linux-everything"], "correta": 2, "explicacao": "kali-linux-everything traz tudo e ocupa dezenas de GB."},
+    {"pergunta": "Para que serve o kali-tweaks?", "opcoes": ["Ajustar o sistema por menus", "Quebrar senhas", "Escanear redes"], "correta": 0, "explicacao": "Ele configura metapacotes, repositórios, shell e virtualização."}
+  ],
+  "terminal": [
+    {"pergunta": "Qual comando lista arquivos, inclusive ocultos?", "opcoes": ["ls -la", "pwd", "cd -a"], "correta": 0, "explicacao": "ls -la mostra todos os arquivos com detalhes."},
+    {"pergunta": "Qual atalho completa nomes de comandos e arquivos?", "opcoes": ["Ctrl+C", "Tab", "Ctrl+R"], "correta": 1, "explicacao": "Tab completa; Ctrl+C interrompe; Ctrl+R busca no histórico."},
+    {"pergunta": "Como salvar a saída de um comando e ainda vê-la na tela?", "opcoes": ["comando > arquivo", "comando | tee arquivo", "comando < arquivo"], "correta": 1, "explicacao": "tee grava no arquivo e repete na tela."},
+    {"pergunta": "Qual comando mostra as portas abertas na sua máquina?", "opcoes": ["ip a", "ping", "ss -tulpn"], "correta": 2, "explicacao": "ss -tulpn lista portas TCP/UDP em escuta e os processos."}
+  ],
+  "ferramentas": [
+    {"pergunta": "Qual ferramenta é usada para descobrir portas e serviços?", "opcoes": ["nmap", "hashcat", "Ghidra"], "correta": 0, "explicacao": "nmap é a ferramenta clássica de reconhecimento de rede."},
+    {"pergunta": "Burp Suite pertence a qual categoria?", "opcoes": ["Forensics", "Web Application Analysis", "Wireless Attacks"], "correta": 1, "explicacao": "Burp Suite intercepta e testa aplicações web."},
+    {"pergunta": "Qual ferramenta captura tráfego com interface gráfica?", "opcoes": ["Wireshark", "sqlmap", "hydra"], "correta": 0, "explicacao": "Wireshark captura e analisa pacotes visualmente."}
+  ],
+  "laboratorio": [
+    {"pergunta": "Metasploitable 2 é:", "opcoes": ["Uma VM vulnerável de propósito para treino", "Um antivírus", "Uma versão do Kali"], "correta": 0, "explicacao": "É um Linux cheio de serviços vulneráveis feito para praticar."},
+    {"pergunta": "Qual plataforma é ótima para treinar Linux com o jogo Bandit?", "opcoes": ["OverTheWire", "Hack The Box", "VulnHub"], "correta": 0, "explicacao": "O Bandit, do OverTheWire, ensina terminal em níveis."},
+    {"pergunta": "Por que nunca deixar a VM vulnerável em modo Bridge?", "opcoes": ["Fica lenta", "Fica exposta na sua rede real", "Não liga"], "correta": 1, "explicacao": "Em Bridge ela ganha IP na sua rede, exposta a outros dispositivos."}
+  ]
+}
