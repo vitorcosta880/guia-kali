@@ -174,11 +174,22 @@ async function telaTeste(id) {
     const r = corrigir(questoes, respostas);
     const aviso = form.querySelector('.aviso-form');
     const resultado = form.querySelector('.resultado');
+    const fieldsets = form.querySelectorAll('.questao');
     if (!r.completo) {
-      aviso.textContent = 'Responda todas as perguntas antes de corrigir.';
+      const faltam = [];
+      respostas.forEach((resp, qi) => {
+        const falta = resp === null;
+        fieldsets[qi].classList.toggle('falta', falta);
+        if (falta) faltam.push(qi + 1);
+      });
+      aviso.textContent = faltam.length === 1
+        ? `Falta responder a pergunta ${faltam[0]}.`
+        : `Faltam responder as perguntas ${faltam.join(', ')}.`;
       aviso.hidden = false;
+      fieldsets[faltam[0] - 1].scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
+    fieldsets.forEach((fs) => fs.classList.remove('falta'));
     aviso.hidden = true;
     form.querySelectorAll('.questao').forEach((fs, qi) => {
       const d = r.detalhes[qi];

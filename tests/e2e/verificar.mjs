@@ -90,7 +90,7 @@ try {
     await page.goto(base + '#/teste/vm');
     await page.waitForSelector('.questao');
     await page.getByRole('button', { name: /corrigir/i }).click();
-    await page.getByText(/responda todas/i).waitFor();
+    await page.getByText(/faltam? responder/i).waitFor();
     const questoes = page.locator('.questao');
     for (let i = 0; i < await questoes.count(); i++) await questoes.nth(i).locator('input[type=radio]').first().check();
     await page.getByRole('button', { name: /corrigir/i }).click();
