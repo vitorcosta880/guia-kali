@@ -537,5 +537,57 @@
       "correta": 1,
       "explicacao": "'/' é a raiz e '*' quer dizer qualquer máquina: uma falha grave."
     }
+  ],
+  "trafego": [
+    {
+      "pergunta": "Qual opção do tcpdump salva a captura em arquivo?",
+      "opcoes": [
+        "-r",
+        "-w",
+        "-D"
+      ],
+      "correta": 1,
+      "explicacao": "-w grava em .pcap; -r lê um arquivo; -D lista as interfaces."
+    },
+    {
+      "pergunta": "Qual a diferença entre filtro de captura e filtro de exibição no Wireshark?",
+      "opcoes": [
+        "Nenhuma",
+        "O de captura decide o que entra; o de exibição só esconde o que já foi capturado",
+        "O de exibição apaga pacotes"
+      ],
+      "correta": 1,
+      "explicacao": "O filtro de captura usa a sintaxe do tcpdump; o de exibição tem sintaxe própria e não apaga nada."
+    },
+    {
+      "pergunta": "Qual filtro de exibição mostra só envios de formulário HTTP?",
+      "opcoes": [
+        "http.request.method == \"POST\"",
+        "port 80",
+        "tcp.port == 443"
+      ],
+      "correta": 0,
+      "explicacao": "Logins e formulários normalmente usam o método POST."
+    },
+    {
+      "pergunta": "Por que a senha do FTP aparece na captura e a do SSH não?",
+      "opcoes": [
+        "O FTP manda tudo em texto puro; o SSH criptografa",
+        "O SSH não usa senha",
+        "O Wireshark não suporta SSH"
+      ],
+      "correta": 0,
+      "explicacao": "FTP e Telnet não criptografam; o SSH cria um canal criptografado."
+    },
+    {
+      "pergunta": "Capturar o tráfego de outras pessoas sem autorização é:",
+      "opcoes": [
+        "Permitido em Wi-Fi público",
+        "Crime no Brasil (Lei 9.296/1996)",
+        "Permitido se não salvar o arquivo"
+      ],
+      "correta": 1,
+      "explicacao": "Interceptar comunicações sem autorização judicial é crime, previsto no art. 10 da Lei 9.296/1996."
+    }
   ]
 }

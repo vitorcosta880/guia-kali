@@ -59,5 +59,10 @@
   {"comando": "snmpwalk", "descricao": "Lê informações de um equipamento via SNMP", "exemplo": "snmpwalk -v2c -c public 192.168.56.101", "categoria": "Enumeração"},
   {"comando": "dig axfr", "descricao": "Tenta uma transferência de zona DNS", "exemplo": "dig axfr @192.168.56.101 dominio.local", "categoria": "Enumeração"},
   {"comando": "whatweb", "descricao": "Identifica as tecnologias de um site", "exemplo": "whatweb http://192.168.56.101", "categoria": "Web"},
-  {"comando": "smtp-user-enum", "descricao": "Testa se usuários existem num servidor de e-mail", "exemplo": "smtp-user-enum -M VRFY -U usuarios.txt -t 192.168.56.101", "categoria": "Enumeração"}
+  {"comando": "smtp-user-enum", "descricao": "Testa se usuários existem num servidor de e-mail", "exemplo": "smtp-user-enum -M VRFY -U usuarios.txt -t 192.168.56.101", "categoria": "Enumeração"},
+  {"comando": "tcpdump -D", "descricao": "Lista as interfaces disponíveis para captura", "exemplo": "sudo tcpdump -D", "categoria": "Tráfego"},
+  {"comando": "tcpdump -w", "descricao": "Salva a captura num arquivo .pcap", "exemplo": "sudo tcpdump -i eth1 -nn -w captura.pcap host 192.168.56.101", "categoria": "Tráfego"},
+  {"comando": "tcpdump -r", "descricao": "Lê uma captura salva", "exemplo": "tcpdump -nn -r captura.pcap port 21", "categoria": "Tráfego"},
+  {"comando": "tcpdump -A", "descricao": "Mostra o conteúdo dos pacotes como texto", "exemplo": "sudo tcpdump -i eth1 -nn -A port 21", "categoria": "Tráfego"},
+  {"comando": "tshark", "descricao": "Wireshark no terminal, com filtros de exibição", "exemplo": "tshark -r captura.pcap -Y 'http.request.method == \"POST\"'", "categoria": "Tráfego"}
 ]

@@ -47,3 +47,9 @@ test('capitulo de enumeracao vem logo depois do nmap', () => {
   const i = caps.findIndex((c) => c.id === 'enumeracao');
   assert.equal(caps[i - 1]?.id, 'nmap');
 });
+
+test('capitulo de trafego vem logo depois de enumeracao', () => {
+  const caps = JSON.parse(readFileSync(new URL('../conteudo/capitulos.json', import.meta.url)));
+  const i = caps.findIndex((c) => c.id === 'trafego');
+  assert.equal(caps[i - 1]?.id, 'enumeracao');
+});
