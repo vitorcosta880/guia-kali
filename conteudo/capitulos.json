@@ -14,5 +14,6 @@
   {"id": "nmap", "parte": "Parte 3 · Redes e reconhecimento", "titulo": "Reconhecimento com nmap", "arquivo": "nmap.md"},
   {"id": "enumeracao", "parte": "Parte 3 · Redes e reconhecimento", "titulo": "Enumeração de serviços", "arquivo": "enumeracao.md"},
   {"id": "trafego", "parte": "Parte 3 · Redes e reconhecimento", "titulo": "Análise de tráfego", "arquivo": "trafego.md"},
+  {"id": "web", "parte": "Parte 3 · Redes e reconhecimento", "titulo": "Testes web", "arquivo": "web.md"},
   {"id": "proximos", "parte": "Parte 3 · Redes e reconhecimento", "titulo": "Próximos capítulos", "arquivo": "proximos.md"}
 ]

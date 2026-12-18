@@ -589,5 +589,57 @@
       "correta": 1,
       "explicacao": "Interceptar comunicações sem autorização judicial é crime, previsto no art. 10 da Lei 9.296/1996."
     }
+  ],
+  "web": [
+    {
+      "pergunta": "O que o Burp Suite faz?",
+      "opcoes": [
+        "Fica entre o navegador e o site e mostra cada pedido",
+        "Quebra senhas de Wi-Fi",
+        "Escaneia portas"
+      ],
+      "correta": 0,
+      "explicacao": "O Burp é um proxy: intercepta, edita e reenvia os pedidos web."
+    },
+    {
+      "pergunta": "Qual teste simples sugere uma injeção de SQL?",
+      "opcoes": [
+        "Enviar uma aspa ' e receber erro de banco",
+        "Enviar um emoji",
+        "Recarregar a página"
+      ],
+      "correta": 0,
+      "explicacao": "Se a aspa gera erro de banco, a entrada provavelmente não é tratada."
+    },
+    {
+      "pergunta": "O que indica um XSS refletido?",
+      "opcoes": [
+        "O site fica mais rápido",
+        "Um <script>alert(1)</script> é executado pelo navegador",
+        "A porta 443 fecha"
+      ],
+      "correta": 1,
+      "explicacao": "O site devolve a entrada sem tratar e o navegador a executa como código."
+    },
+    {
+      "pergunta": "Qual a defesa correta contra injeção de SQL?",
+      "opcoes": [
+        "Esconder a URL",
+        "Usar consultas parametrizadas (prepared statements)",
+        "Trocar a porta do site"
+      ],
+      "correta": 1,
+      "explicacao": "Prepared statements separam o comando dos dados do usuário."
+    },
+    {
+      "pergunta": "Onde é permitido praticar esses testes?",
+      "opcoes": [
+        "Em qualquer site",
+        "Só em alvos de treino ou com autorização por escrito",
+        "Em sites do governo"
+      ],
+      "correta": 1,
+      "explicacao": "Testar sem autorização é crime; use DVWA, Juice Shop ou o Metasploitable."
+    }
   ]
 }

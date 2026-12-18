@@ -64,5 +64,9 @@
   {"comando": "tcpdump -w", "descricao": "Salva a captura num arquivo .pcap", "exemplo": "sudo tcpdump -i eth1 -nn -w captura.pcap host 192.168.56.101", "categoria": "Tráfego"},
   {"comando": "tcpdump -r", "descricao": "Lê uma captura salva", "exemplo": "tcpdump -nn -r captura.pcap port 21", "categoria": "Tráfego"},
   {"comando": "tcpdump -A", "descricao": "Mostra o conteúdo dos pacotes como texto", "exemplo": "sudo tcpdump -i eth1 -nn -A port 21", "categoria": "Tráfego"},
-  {"comando": "tshark", "descricao": "Wireshark no terminal, com filtros de exibição", "exemplo": "tshark -r captura.pcap -Y 'http.request.method == \"POST\"'", "categoria": "Tráfego"}
+  {"comando": "tshark", "descricao": "Wireshark no terminal, com filtros de exibição", "exemplo": "tshark -r captura.pcap -Y 'http.request.method == \"POST\"'", "categoria": "Tráfego"},
+  {"comando": "gobuster dir", "descricao": "Descobre pastas e arquivos escondidos de um site", "exemplo": "gobuster dir -u http://localhost:3000 -w /usr/share/wordlists/dirb/common.txt", "categoria": "Web"},
+  {"comando": "sqlmap --batch", "descricao": "Testa e explora injeção de SQL de forma automática", "exemplo": "sqlmap -u \"http://192.168.56.101/page.php?id=1\" --batch --dbs", "categoria": "Web"},
+  {"comando": "burpsuite", "descricao": "Abre o Burp Suite, o proxy para testar aplicações web", "exemplo": "burpsuite &", "categoria": "Web"},
+  {"comando": "docker run juice-shop", "descricao": "Sobe o OWASP Juice Shop, um site vulnerável para treino", "exemplo": "sudo docker run --rm -p 3000:3000 bkimminich/juice-shop", "categoria": "Web"}
 ]

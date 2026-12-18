@@ -1,12 +1,11 @@
 # Próximos capítulos
 
-Fundamentos de redes, Reconhecimento com nmap, Enumeração de serviços e Análise de tráfego já estão prontos. A sugestão é seguir a ordem de um pentest real:
+Fundamentos de redes, Reconhecimento com nmap, Enumeração de serviços, Análise de tráfego e Testes web já estão prontos. A sugestão é seguir a ordem de um pentest real:
 
-1. Testes web com Burp Suite, gobuster e sqlmap
-2. Ataques a senhas com John the Ripper, hashcat e hydra
-3. Exploração com Metasploit e searchsploit
-4. Escalação de privilégios em Linux e Windows
-5. Escrita de relatório
+1. Ataques a senhas com John the Ripper, hashcat e hydra
+2. Exploração com Metasploit e searchsploit
+3. Escalação de privilégios em Linux e Windows
+4. Escrita de relatório
 
 ## Como adicionar um capítulo
 

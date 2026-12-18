@@ -53,3 +53,9 @@ test('capitulo de trafego vem logo depois de enumeracao', () => {
   const i = caps.findIndex((c) => c.id === 'trafego');
   assert.equal(caps[i - 1]?.id, 'enumeracao');
 });
+
+test('capitulo de web vem logo depois de trafego', () => {
+  const caps = JSON.parse(readFileSync(new URL('../conteudo/capitulos.json', import.meta.url)));
+  const i = caps.findIndex((c) => c.id === 'web');
+  assert.equal(caps[i - 1]?.id, 'trafego');
+});
