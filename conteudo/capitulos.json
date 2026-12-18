@@ -1,0 +1,11 @@
+[
+  {"id": "o-que-e", "titulo": "O que é o Kali Linux", "arquivo": "o-que-e.md"},
+  {"id": "etica", "titulo": "Ética e legalidade", "arquivo": "etica.md"},
+  {"id": "instalar", "titulo": "Formas de instalar", "arquivo": "instalar.md"},
+  {"id": "vm", "titulo": "Instalação em máquina virtual", "arquivo": "vm.md"},
+  {"id": "primeiros-passos", "titulo": "Primeiros passos após instalar", "arquivo": "primeiros-passos.md"},
+  {"id": "terminal", "titulo": "Terminal e comandos essenciais", "arquivo": "terminal.md"},
+  {"id": "ferramentas", "titulo": "Categorias de ferramentas", "arquivo": "ferramentas.md"},
+  {"id": "laboratorio", "titulo": "Laboratório seguro para praticar", "arquivo": "laboratorio.md"},
+  {"id": "proximos", "titulo": "Próximos capítulos", "arquivo": "proximos.md"}
+]
