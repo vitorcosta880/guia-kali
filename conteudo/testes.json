@@ -693,5 +693,57 @@
       "correta": 0,
       "explicacao": "Limite de tentativas e 2FA barram a força bruta online."
     }
+  ],
+  "metasploit": [
+    {
+      "pergunta": "No Metasploit, o que é o payload?",
+      "opcoes": [
+        "A falha do sistema",
+        "O código que roda no alvo depois que o exploit funciona",
+        "O nome do alvo"
+      ],
+      "correta": 1,
+      "explicacao": "O exploit abre a porta; o payload é o que executa no alvo, como abrir um shell."
+    },
+    {
+      "pergunta": "O que você define em RHOSTS?",
+      "opcoes": [
+        "O seu IP",
+        "O alvo",
+        "A sua porta de escuta"
+      ],
+      "correta": 1,
+      "explicacao": "RHOSTS é o alvo (remote host); LHOST é o seu IP."
+    },
+    {
+      "pergunta": "Qual a diferença entre reverse shell e bind shell?",
+      "opcoes": [
+        "No reverse o alvo conecta de volta a você; no bind ele abre uma porta e espera",
+        "São a mesma coisa",
+        "Bind é mais seguro contra firewall"
+      ],
+      "correta": 0,
+      "explicacao": "O reverse passa melhor por firewalls porque a conexão parte do alvo."
+    },
+    {
+      "pergunta": "O que é o Meterpreter?",
+      "opcoes": [
+        "Um scanner de portas",
+        "Um payload avançado com menu de comandos, rodando na memória",
+        "Um tipo de wordlist"
+      ],
+      "correta": 1,
+      "explicacao": "O Meterpreter dá comandos prontos (sysinfo, download, hashdump) sem tocar no disco."
+    },
+    {
+      "pergunta": "Para que serve o exploit/multi/handler?",
+      "opcoes": [
+        "Escanear a rede",
+        "Ficar escutando a conexão de um payload criado com msfvenom",
+        "Quebrar senhas"
+      ],
+      "correta": 1,
+      "explicacao": "O handler recebe a conexão de volta de um payload gerado à parte."
+    }
   ]
 }

