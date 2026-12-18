@@ -67,6 +67,13 @@ try {
     assert.match(await page.locator('.cartao-capitulo', { hasText: 'máquina virtual' }).innerText(), /1 de 5 tarefas/);
   });
 
+  await etapa('zerar progresso pede confirmação na própria página', async () => {
+    await page.getByRole('button', { name: 'Zerar progresso' }).click();
+    await page.getByRole('button', { name: /sim, apagar/i }).click();
+    await page.waitForSelector('.cartao-capitulo');
+    assert.match(await page.locator('.cartao-capitulo', { hasText: 'máquina virtual' }).innerText(), /0 de 5 tarefas/);
+  });
+
   await etapa('busca de comandos filtra ao digitar', async () => {
     await page.goto(base + '#/comandos');
     await page.waitForSelector('.item-comando');

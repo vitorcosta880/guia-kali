@@ -1,6 +1,6 @@
 // Roteamento por hash e renderização das telas do guia.
 import { marked } from './vendor/marked.esm.js';
-import { criarProgresso } from './progresso.js';
+import { criarProgresso, armazenamentoPadrao } from './progresso.js';
 import { buscar } from './busca.js';
 import { contarTarefas, textoProgresso } from './tarefas.js';
 import { corrigir } from './teste.js';
@@ -68,9 +68,14 @@ async function telaInicio() {
   app.innerHTML = `<section class="abertura"><h1>Guia de Kali Linux</h1>
     <p>Do zero ao laboratório: o que é o Kali, como instalar, comandos essenciais e onde praticar com segurança. Marque as tarefas de cada capítulo e acompanhe seu progresso.</p></section>
     <ol class="lista-capitulos">${itens}</ol>
-    <div class="acoes-inicio"><button type="button" class="botao discreto" id="zerar">Zerar progresso</button></div>`;
+    <div class="acoes-inicio" id="acoes-inicio"><button type="button" class="botao discreto" id="zerar">Zerar progresso</button></div>`;
   document.getElementById('zerar').addEventListener('click', () => {
-    if (confirm('Apagar o progresso de todos os capítulos?')) { progresso.limpar(); telaInicio(); }
+    const caixa = document.getElementById('acoes-inicio');
+    caixa.innerHTML = `<span class="progresso-texto">Apagar o progresso de todos os capítulos?</span>
+      <button type="button" class="botao discreto" id="cancelar-zerar">Cancelar</button>
+      <button type="button" class="botao principal" id="confirmar-zerar">Sim, apagar</button>`;
+    document.getElementById('cancelar-zerar').addEventListener('click', telaInicio);
+    document.getElementById('confirmar-zerar').addEventListener('click', () => { progresso.limpar(); telaInicio(); });
   });
 }
 
@@ -184,8 +189,16 @@ async function telaTeste(id) {
   });
 }
 
+const armazenamento = armazenamentoPadrao();
+function lerAviso() {
+  try { return armazenamento?.getItem(CHAVE_AVISO); } catch { return null; }
+}
+function gravarAviso() {
+  try { armazenamento?.setItem(CHAVE_AVISO, 'aceito'); } catch { /* aparece de novo na próxima visita */ }
+}
+
 function mostrarAviso() {
-  if (localStorage.getItem(CHAVE_AVISO) === 'aceito') return;
+  if (lerAviso() === 'aceito') return;
   const fundo = document.createElement('div');
   fundo.className = 'fundo-modal';
   fundo.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-aviso">
@@ -197,7 +210,7 @@ function mostrarAviso() {
   document.body.append(fundo);
   const botao = fundo.querySelector('button');
   botao.focus();
-  botao.addEventListener('click', () => { localStorage.setItem(CHAVE_AVISO, 'aceito'); fundo.remove(); });
+  botao.addEventListener('click', () => { gravarAviso(); fundo.remove(); });
 }
 
 async function rotear() {

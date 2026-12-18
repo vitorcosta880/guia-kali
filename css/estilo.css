@@ -43,7 +43,7 @@ main:focus { outline: none; }
 .barra span { display: block; height: 100%; background: var(--verde); }
 .progresso-texto { font-size: .85rem; color: var(--suave); font-family: var(--mono); }
 .concluido .numero::after { content: " ✓"; }
-.acoes-inicio { margin-top: 2rem; display: flex; justify-content: flex-end; }
+.acoes-inicio { margin-top: 2rem; display: flex; justify-content: flex-end; align-items: center; gap: .6rem; flex-wrap: wrap; }
 
 /* Capítulo */
 article h1 { font-size: clamp(1.6rem, 4.5vw, 2.2rem); line-height: 1.2; margin: .25rem 0 1rem; }

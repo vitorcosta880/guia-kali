@@ -46,3 +46,23 @@ test('limpar apaga todo o progresso', () => {
   p.limpar();
   assert.equal(criarProgresso(s).contar('vm'), 0);
 });
+
+test('storage que lanca erro: progresso continua funcionando em memoria', () => {
+  const quebrado = {
+    getItem() { throw new Error('bloqueado'); },
+    setItem() { throw new Error('bloqueado'); },
+    removeItem() { throw new Error('bloqueado'); },
+  };
+  const p = criarProgresso(quebrado);
+  assert.equal(p.alternar('vm', 0), true);
+  assert.equal(p.marcado('vm', 0), true);
+  assert.equal(p.contar('vm'), 1);
+  p.limpar();
+  assert.equal(p.contar('vm'), 0);
+});
+
+test('sem storage nenhum (null) usa memoria', () => {
+  const p = criarProgresso(null);
+  p.alternar('vm', 1);
+  assert.equal(p.contar('vm'), 1);
+});
