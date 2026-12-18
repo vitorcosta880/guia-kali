@@ -50,5 +50,14 @@
   {"comando": "nmap -O", "descricao": "Tenta descobrir o sistema operacional do alvo", "exemplo": "sudo nmap -O 192.168.56.101", "categoria": "Reconhecimento"},
   {"comando": "nmap -sU", "descricao": "Varre portas UDP (lento)", "exemplo": "sudo nmap -sU --top-ports 50 192.168.56.101", "categoria": "Reconhecimento"},
   {"comando": "nmap -oA", "descricao": "Salva o resultado em três formatos (normal, XML e grepável)", "exemplo": "sudo nmap -sV -oA ~/lab/alvo/scan 192.168.56.101", "categoria": "Reconhecimento"},
-  {"comando": "nmap --script", "descricao": "Roda um script NSE específico", "exemplo": "sudo nmap --script smb-os-discovery -p 445 192.168.56.101", "categoria": "Reconhecimento"}
+  {"comando": "nmap --script", "descricao": "Roda um script NSE específico", "exemplo": "sudo nmap --script smb-os-discovery -p 445 192.168.56.101", "categoria": "Reconhecimento"},
+  {"comando": "nc -nv", "descricao": "Conecta numa porta e mostra o banner do serviço", "exemplo": "nc -nv 192.168.56.101 21", "categoria": "Enumeração"},
+  {"comando": "smbclient -L", "descricao": "Lista compartilhamentos SMB (com -N, sem senha)", "exemplo": "smbclient -L //192.168.56.101 -N", "categoria": "Enumeração"},
+  {"comando": "smbmap", "descricao": "Mostra compartilhamentos SMB e a permissão de cada um", "exemplo": "smbmap -H 192.168.56.101", "categoria": "Enumeração"},
+  {"comando": "enum4linux", "descricao": "Enumera usuários, grupos e compartilhamentos de SMB", "exemplo": "enum4linux -a 192.168.56.101", "categoria": "Enumeração"},
+  {"comando": "showmount -e", "descricao": "Lista as pastas exportadas por NFS", "exemplo": "showmount -e 192.168.56.101", "categoria": "Enumeração"},
+  {"comando": "snmpwalk", "descricao": "Lê informações de um equipamento via SNMP", "exemplo": "snmpwalk -v2c -c public 192.168.56.101", "categoria": "Enumeração"},
+  {"comando": "dig axfr", "descricao": "Tenta uma transferência de zona DNS", "exemplo": "dig axfr @192.168.56.101 dominio.local", "categoria": "Enumeração"},
+  {"comando": "whatweb", "descricao": "Identifica as tecnologias de um site", "exemplo": "whatweb http://192.168.56.101", "categoria": "Web"},
+  {"comando": "smtp-user-enum", "descricao": "Testa se usuários existem num servidor de e-mail", "exemplo": "smtp-user-enum -M VRFY -U usuarios.txt -t 192.168.56.101", "categoria": "Enumeração"}
 ]

@@ -41,3 +41,9 @@ test('capitulo de nmap vem logo depois de redes, na Parte 3', () => {
   assert.equal(caps[i - 1]?.id, 'redes');
   assert.ok(caps[i].parte.startsWith('Parte 3'));
 });
+
+test('capitulo de enumeracao vem logo depois do nmap', () => {
+  const caps = JSON.parse(readFileSync(new URL('../conteudo/capitulos.json', import.meta.url)));
+  const i = caps.findIndex((c) => c.id === 'enumeracao');
+  assert.equal(caps[i - 1]?.id, 'nmap');
+});

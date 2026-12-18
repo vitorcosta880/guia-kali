@@ -485,5 +485,57 @@
       "correta": 2,
       "explicacao": "Scripts vuln e intrusive podem afetar o alvo; default e safe só coletam informação."
     }
+  ],
+  "enumeracao": [
+    {
+      "pergunta": "Qual a diferença entre o scan do nmap e a enumeração?",
+      "opcoes": [
+        "Nenhuma",
+        "O nmap acha as portas; a enumeração descobre o que há em cada serviço",
+        "A enumeração só serve para Windows"
+      ],
+      "correta": 1,
+      "explicacao": "Enumerar é investigar cada serviço aberto: usuários, arquivos, configurações e versões."
+    },
+    {
+      "pergunta": "Qual usuário testar para login anônimo no FTP?",
+      "opcoes": [
+        "admin",
+        "root",
+        "anonymous"
+      ],
+      "correta": 2,
+      "explicacao": "FTP anônimo usa o usuário anonymous, com qualquer senha."
+    },
+    {
+      "pergunta": "Qual comando lista compartilhamentos SMB sem senha?",
+      "opcoes": [
+        "smbclient -L //IP -N",
+        "showmount -e IP",
+        "dig axfr @IP"
+      ],
+      "correta": 0,
+      "explicacao": "-L lista os compartilhamentos e -N tenta sem senha."
+    },
+    {
+      "pergunta": "O que uma transferência de zona DNS entrega?",
+      "opcoes": [
+        "As senhas do servidor",
+        "Todos os nomes do domínio de uma vez",
+        "O banner do serviço"
+      ],
+      "correta": 1,
+      "explicacao": "A transferência de zona (AXFR) mal configurada revela todos os registros do domínio."
+    },
+    {
+      "pergunta": "No showmount, o que significa a linha '/ *'?",
+      "opcoes": [
+        "Nada está compartilhado",
+        "A raiz do sistema está aberta para qualquer um",
+        "O NFS está desligado"
+      ],
+      "correta": 1,
+      "explicacao": "'/' é a raiz e '*' quer dizer qualquer máquina: uma falha grave."
+    }
   ]
 }
