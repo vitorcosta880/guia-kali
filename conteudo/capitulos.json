@@ -18,5 +18,6 @@
   {"id": "senhas", "parte": "Parte 3 · Redes e reconhecimento", "titulo": "Ataques a senhas", "arquivo": "senhas.md"},
   {"id": "metasploit", "parte": "Parte 3 · Redes e reconhecimento", "titulo": "Exploração com Metasploit", "arquivo": "metasploit.md"},
   {"id": "escalacao", "parte": "Parte 3 · Redes e reconhecimento", "titulo": "Escalação de privilégios", "arquivo": "escalacao.md"},
-  {"id": "proximos", "parte": "Parte 3 · Redes e reconhecimento", "titulo": "Próximos capítulos", "arquivo": "proximos.md"}
+  {"id": "relatorio", "parte": "Parte 3 · Redes e reconhecimento", "titulo": "Escrita de relatório", "arquivo": "relatorio.md"},
+  {"id": "proximos", "parte": "Parte 3 · Redes e reconhecimento", "titulo": "Para onde ir agora", "arquivo": "proximos.md"}
 ]

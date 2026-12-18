@@ -77,3 +77,10 @@ test('capitulo de escalacao vem logo depois de metasploit', () => {
   const i = caps.findIndex((c) => c.id === 'escalacao');
   assert.equal(caps[i - 1]?.id, 'metasploit');
 });
+
+test('capitulo de relatorio vem logo depois de escalacao e antes de proximos', () => {
+  const caps = JSON.parse(readFileSync(new URL('../conteudo/capitulos.json', import.meta.url)));
+  const i = caps.findIndex((c) => c.id === 'relatorio');
+  assert.equal(caps[i - 1]?.id, 'escalacao');
+  assert.equal(caps.at(-1).id, 'proximos');
+});

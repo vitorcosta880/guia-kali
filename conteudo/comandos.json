@@ -85,5 +85,7 @@
   {"comando": "uname -a", "descricao": "Mostra a versão do kernel (pode ter falha conhecida)", "exemplo": "uname -a", "categoria": "Escalação"},
   {"comando": "linpeas", "descricao": "Script que automatiza a enumeração de escalação no Linux", "exemplo": "./linpeas.sh | tee linpeas.txt", "categoria": "Escalação"},
   {"comando": "whoami /priv", "descricao": "Mostra os privilégios do usuário no Windows", "exemplo": "whoami /priv", "categoria": "Escalação"},
-  {"comando": "local_exploit_suggester", "descricao": "Módulo do Metasploit que sugere exploits de escalação", "exemplo": "run post/multi/recon/local_exploit_suggester", "categoria": "Escalação"}
+  {"comando": "local_exploit_suggester", "descricao": "Módulo do Metasploit que sugere exploits de escalação", "exemplo": "run post/multi/recon/local_exploit_suggester", "categoria": "Escalação"},
+  {"comando": "pandoc", "descricao": "Converte um relatório em Markdown para PDF", "exemplo": "pandoc relatorio.md -o relatorio.pdf", "categoria": "Relatório"},
+  {"comando": "cherrytree", "descricao": "Bloco de notas em árvore, para anotar achados durante o teste", "exemplo": "cherrytree &", "categoria": "Relatório"}
 ]

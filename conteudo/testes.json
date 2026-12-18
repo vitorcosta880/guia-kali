@@ -797,5 +797,57 @@
       "correta": 1,
       "explicacao": "Exploit de kernel é arriscado: comece pelos caminhos seguros e faça snapshot antes."
     }
+  ],
+  "relatorio": [
+    {
+      "pergunta": "Por que o relatório tem resumo executivo e parte técnica?",
+      "opcoes": [
+        "Para ocupar mais páginas",
+        "Porque gestores e técnicos leem coisas diferentes",
+        "Por exigência legal"
+      ],
+      "correta": 1,
+      "explicacao": "Gestores querem o risco para o negócio; técnicos querem o passo a passo da correção."
+    },
+    {
+      "pergunta": "Quando se deve anotar os achados?",
+      "opcoes": [
+        "Durante o teste, na hora",
+        "Só no fim, de memória",
+        "Nunca, para não deixar rastro"
+      ],
+      "correta": 0,
+      "explicacao": "Comandos, saídas e prints anotados na hora são a base do relatório."
+    },
+    {
+      "pergunta": "Para que serve o CVSS?",
+      "opcoes": [
+        "Escanear portas",
+        "Dar uma nota de severidade de 0 a 10 com critério",
+        "Quebrar senhas"
+      ],
+      "correta": 1,
+      "explicacao": "O CVSS padroniza a severidade a partir de fatores como facilidade e impacto."
+    },
+    {
+      "pergunta": "Qual é uma boa recomendação?",
+      "opcoes": [
+        "'Corrigir a falha'",
+        "'Usar consultas parametrizadas no parâmetro id da página de login'",
+        "'O sistema é inseguro'"
+      ],
+      "correta": 1,
+      "explicacao": "A recomendação deve ser concreta e aplicável, não genérica."
+    },
+    {
+      "pergunta": "Como tratar o relatório pronto?",
+      "opcoes": [
+        "Como documento público",
+        "Como documento confidencial, pois é um mapa de ataque",
+        "Pode postar nas redes"
+      ],
+      "correta": 1,
+      "explicacao": "O relatório mostra como invadir: combine entrega criptografada e prazo de guarda."
+    }
   ]
 }
