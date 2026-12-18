@@ -67,10 +67,27 @@ async function telaInicio() {
       <span class="numero">${String(c.numero).padStart(2, '0')}</span>
       <h2>${escapar(c.titulo)}</h2>${barra(feitas, total)}</a></li>`;
   };
-  const itens = agruparPorParte(lista).map((g) => `<section class="parte"><h2 class="titulo-parte">${escapar(g.parte)}</h2>
+  const rotuloParte = (parte) => {
+    const corte = parte.indexOf('·');
+    if (corte < 0) return escapar(parte);
+    const num = parte.slice(0, corte).trim();
+    const nome = parte.slice(corte + 1).trim();
+    return `<span class="parte-num">${escapar(num)}</span><span class="parte-nome">${escapar(nome)}</span>`;
+  };
+  const itens = agruparPorParte(lista).map((g) => `<section class="parte"><h2 class="titulo-parte">${rotuloParte(g.parte)}</h2>
     <ol class="lista-capitulos">${g.capitulos.map(cartao).join('')}</ol></section>`).join('');
-  app.innerHTML = `<section class="abertura"><h1>Guia de Kali Linux</h1>
-    <p>Do zero ao laboratório: o que é o Kali, como ele surgiu, como instalar, comandos essenciais e onde praticar com segurança. Marque as tarefas de cada capítulo e acompanhe seu progresso.</p></section>
+  app.innerHTML = `<section class="hero">
+      <div class="janela" role="img" aria-label="Terminal do Kali Linux com o guia iniciando">
+        <div class="janela-barra"><span class="ponto"></span><span class="ponto"></span><span class="ponto"></span><span class="janela-titulo">kali@guia: ~</span></div>
+        <div class="janela-corpo">
+          <p class="linha-prompt"><span class="user">kali@guia</span>:<span class="caminho">~</span>$ <span class="cmd">./iniciar-guia.sh</span></p>
+          <h1>Guia de Kali Linux</h1>
+          <p class="saida">Do zero ao laboratório: o que é o Kali, como ele surgiu, como instalar, comandos essenciais e onde praticar com segurança.</p>
+          <p class="saida">Marque as tarefas de cada capítulo e acompanhe seu progresso.</p>
+          <p class="linha-prompt"><span class="user">kali@guia</span>:<span class="caminho">~</span>$ <span class="cursor" aria-hidden="true"></span></p>
+        </div>
+      </div>
+    </section>
     ${itens}
     <div class="acoes-inicio" id="acoes-inicio"><button type="button" class="botao discreto" id="zerar">Zerar progresso</button></div>`;
   document.getElementById('zerar').addEventListener('click', () => {
