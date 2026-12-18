@@ -44,5 +44,11 @@
   {"comando": "traceroute", "descricao": "Mostra o caminho, roteador por roteador, até um destino", "exemplo": "traceroute kali.org", "categoria": "Rede"},
   {"comando": "dig", "descricao": "Consulta registros DNS de um domínio", "exemplo": "dig kali.org MX", "categoria": "Rede"},
   {"comando": "nslookup", "descricao": "Consulta DNS simples: nome para IP", "exemplo": "nslookup kali.org", "categoria": "Rede"},
-  {"comando": "curl -I", "descricao": "Mostra só o cabeçalho da resposta HTTP de um site", "exemplo": "curl -I https://www.kali.org", "categoria": "Web"}
+  {"comando": "curl -I", "descricao": "Mostra só o cabeçalho da resposta HTTP de um site", "exemplo": "curl -I https://www.kali.org", "categoria": "Web"},
+  {"comando": "nmap -p-", "descricao": "Varre todas as 65.535 portas TCP", "exemplo": "sudo nmap -p- -T4 192.168.56.101", "categoria": "Reconhecimento"},
+  {"comando": "nmap -sC", "descricao": "Roda os scripts padrão do nmap nas portas encontradas", "exemplo": "sudo nmap -sV -sC -p 21,22,80 192.168.56.101", "categoria": "Reconhecimento"},
+  {"comando": "nmap -O", "descricao": "Tenta descobrir o sistema operacional do alvo", "exemplo": "sudo nmap -O 192.168.56.101", "categoria": "Reconhecimento"},
+  {"comando": "nmap -sU", "descricao": "Varre portas UDP (lento)", "exemplo": "sudo nmap -sU --top-ports 50 192.168.56.101", "categoria": "Reconhecimento"},
+  {"comando": "nmap -oA", "descricao": "Salva o resultado em três formatos (normal, XML e grepável)", "exemplo": "sudo nmap -sV -oA ~/lab/alvo/scan 192.168.56.101", "categoria": "Reconhecimento"},
+  {"comando": "nmap --script", "descricao": "Roda um script NSE específico", "exemplo": "sudo nmap --script smb-os-discovery -p 445 192.168.56.101", "categoria": "Reconhecimento"}
 ]

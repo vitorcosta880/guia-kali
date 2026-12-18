@@ -433,5 +433,57 @@
       "correta": 0,
       "explicacao": "A linha 'default via' do ip route mostra o gateway."
     }
+  ],
+  "nmap": [
+    {
+      "pergunta": "Qual opção faz o nmap olhar todas as 65.535 portas?",
+      "opcoes": [
+        "-F",
+        "-p-",
+        "-sn"
+      ],
+      "correta": 1,
+      "explicacao": "-p- varre todas as portas; -F só as 100 mais comuns; -sn não olha portas."
+    },
+    {
+      "pergunta": "O que o -sV mostra?",
+      "opcoes": [
+        "O programa e a versão em cada porta",
+        "Só se a máquina está ligada",
+        "As senhas do serviço"
+      ],
+      "correta": 0,
+      "explicacao": "-sV identifica o serviço e a versão, que depois você pesquisa com searchsploit."
+    },
+    {
+      "pergunta": "Uma porta 'filtered' significa que:",
+      "opcoes": [
+        "Tem um programa aceitando conexões",
+        "Nada respondeu, provavelmente um firewall bloqueou",
+        "A máquina está desligada"
+      ],
+      "correta": 1,
+      "explicacao": "Sem resposta, o nmap não sabe se está aberta ou fechada: algo filtrou."
+    },
+    {
+      "pergunta": "Por que rodar o nmap com sudo?",
+      "opcoes": [
+        "Para usar o SYN scan (-sS), que precisa de privilégio",
+        "Para escanear a internet inteira",
+        "Não faz diferença"
+      ],
+      "correta": 0,
+      "explicacao": "Com sudo o padrão é o SYN scan, mais rápido e discreto que o connect scan."
+    },
+    {
+      "pergunta": "Qual categoria de script NSE pode derrubar serviços frágeis?",
+      "opcoes": [
+        "default",
+        "safe",
+        "vuln"
+      ],
+      "correta": 2,
+      "explicacao": "Scripts vuln e intrusive podem afetar o alvo; default e safe só coletam informação."
+    }
   ]
 }

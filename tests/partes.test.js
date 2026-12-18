@@ -34,3 +34,10 @@ test('capitulo de redes existe na Parte 3 e "proximos" fica por ultimo', () => {
   assert.ok(redes && redes.parte.startsWith('Parte 3'));
   assert.equal(caps.at(-1).id, 'proximos');
 });
+
+test('capitulo de nmap vem logo depois de redes, na Parte 3', () => {
+  const caps = JSON.parse(readFileSync(new URL('../conteudo/capitulos.json', import.meta.url)));
+  const i = caps.findIndex((c) => c.id === 'nmap');
+  assert.equal(caps[i - 1]?.id, 'redes');
+  assert.ok(caps[i].parte.startsWith('Parte 3'));
+});
