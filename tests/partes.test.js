@@ -71,3 +71,9 @@ test('capitulo de metasploit vem logo depois de senhas', () => {
   const i = caps.findIndex((c) => c.id === 'metasploit');
   assert.equal(caps[i - 1]?.id, 'senhas');
 });
+
+test('capitulo de escalacao vem logo depois de metasploit', () => {
+  const caps = JSON.parse(readFileSync(new URL('../conteudo/capitulos.json', import.meta.url)));
+  const i = caps.findIndex((c) => c.id === 'escalacao');
+  assert.equal(caps[i - 1]?.id, 'metasploit');
+});

@@ -745,5 +745,57 @@
       "correta": 1,
       "explicacao": "O handler recebe a conexão de volta de um payload gerado à parte."
     }
+  ],
+  "escalacao": [
+    {
+      "pergunta": "O que é escalação vertical de privilégios?",
+      "opcoes": [
+        "Virar outro usuário do mesmo nível",
+        "Subir de usuário comum para administrador",
+        "Trocar de máquina"
+      ],
+      "correta": 1,
+      "explicacao": "Vertical é subir para root/Administrator; horizontal é ir para outro usuário igual."
+    },
+    {
+      "pergunta": "Qual comando mostra o que você pode rodar como root sem senha no Linux?",
+      "opcoes": [
+        "sudo -l",
+        "id",
+        "uname -a"
+      ],
+      "correta": 0,
+      "explicacao": "sudo -l lista os comandos liberados; é um dos primeiros a checar."
+    },
+    {
+      "pergunta": "Para que serve o GTFOBins?",
+      "opcoes": [
+        "Escanear portas",
+        "Mostrar como abusar de programas com SUID ou liberados no sudo",
+        "Quebrar senhas"
+      ],
+      "correta": 1,
+      "explicacao": "O GTFOBins lista, por programa, como virar root quando ele está mal configurado."
+    },
+    {
+      "pergunta": "O que o LinPEAS faz?",
+      "opcoes": [
+        "Explora falhas web",
+        "Automatiza a enumeração de escalação no Linux",
+        "É um payload do Metasploit"
+      ],
+      "correta": 1,
+      "explicacao": "O LinPEAS roda centenas de checagens e destaca os caminhos de escalação."
+    },
+    {
+      "pergunta": "Por que deixar o exploit de kernel por último?",
+      "opcoes": [
+        "É o mais fácil",
+        "Pode travar a máquina; tire um snapshot antes",
+        "É ilegal"
+      ],
+      "correta": 1,
+      "explicacao": "Exploit de kernel é arriscado: comece pelos caminhos seguros e faça snapshot antes."
+    }
   ]
 }
