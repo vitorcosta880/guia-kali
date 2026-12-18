@@ -38,5 +38,11 @@
   {"comando": "searchsploit", "descricao": "Procura exploits públicos por nome e versão do software", "exemplo": "searchsploit vsftpd 2.3.4", "categoria": "Exploração"},
   {"comando": "msfconsole", "descricao": "Abre o Metasploit Framework", "exemplo": "msfconsole -q", "categoria": "Exploração"},
   {"comando": "tcpdump", "descricao": "Captura tráfego de rede no terminal", "exemplo": "sudo tcpdump -i eth0 port 80", "categoria": "Tráfego"},
-  {"comando": "wireshark", "descricao": "Captura e analisa tráfego de rede com interface gráfica", "exemplo": "wireshark &", "categoria": "Tráfego"}
+  {"comando": "wireshark", "descricao": "Captura e analisa tráfego de rede com interface gráfica", "exemplo": "wireshark &", "categoria": "Tráfego"},
+  {"comando": "ip route", "descricao": "Mostra as rotas e o gateway (linha default via)", "exemplo": "ip route", "categoria": "Rede"},
+  {"comando": "ip neigh", "descricao": "Mostra a tabela ARP: IPs e MACs da rede local", "exemplo": "ip neigh", "categoria": "Rede"},
+  {"comando": "traceroute", "descricao": "Mostra o caminho, roteador por roteador, até um destino", "exemplo": "traceroute kali.org", "categoria": "Rede"},
+  {"comando": "dig", "descricao": "Consulta registros DNS de um domínio", "exemplo": "dig kali.org MX", "categoria": "Rede"},
+  {"comando": "nslookup", "descricao": "Consulta DNS simples: nome para IP", "exemplo": "nslookup kali.org", "categoria": "Rede"},
+  {"comando": "curl -I", "descricao": "Mostra só o cabeçalho da resposta HTTP de um site", "exemplo": "curl -I https://www.kali.org", "categoria": "Web"}
 ]

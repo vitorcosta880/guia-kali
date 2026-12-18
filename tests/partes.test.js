@@ -27,3 +27,10 @@ test('capitulos.json: ids unicos, todo capitulo tem parte e arquivo existente', 
     readFileSync(new URL(`../conteudo/capitulos/${c.arquivo}`, import.meta.url));
   }
 });
+
+test('capitulo de redes existe na Parte 3 e "proximos" fica por ultimo', () => {
+  const caps = JSON.parse(readFileSync(new URL('../conteudo/capitulos.json', import.meta.url)));
+  const redes = caps.find((c) => c.id === 'redes');
+  assert.ok(redes && redes.parte.startsWith('Parte 3'));
+  assert.equal(caps.at(-1).id, 'proximos');
+});

@@ -1,16 +1,15 @@
 # Próximos capítulos
 
-Este guia cobre o Kali em si. A sugestão é seguir a ordem de um pentest real:
+Fundamentos de redes já está pronto. A sugestão é seguir a ordem de um pentest real:
 
-1. Fundamentos de redes: TCP/IP, portas, DNS, HTTP
-2. Reconhecimento com nmap
-3. Enumeração de serviços (SMB, FTP, SSH, HTTP)
-4. Análise de tráfego com Wireshark e tcpdump
-5. Testes web com Burp Suite, gobuster e sqlmap
-6. Ataques a senhas com John the Ripper, hashcat e hydra
-7. Exploração com Metasploit e searchsploit
-8. Escalação de privilégios em Linux e Windows
-9. Escrita de relatório
+1. Reconhecimento com nmap
+2. Enumeração de serviços (SMB, FTP, SSH, HTTP)
+3. Análise de tráfego com Wireshark e tcpdump
+4. Testes web com Burp Suite, gobuster e sqlmap
+5. Ataques a senhas com John the Ripper, hashcat e hydra
+6. Exploração com Metasploit e searchsploit
+7. Escalação de privilégios em Linux e Windows
+8. Escrita de relatório
 
 ## Como adicionar um capítulo
 

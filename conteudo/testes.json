@@ -381,5 +381,57 @@
       "correta": 1,
       "explicacao": "Em Bridge ela ganha IP na sua rede, exposta a outros dispositivos."
     }
+  ],
+  "redes": [
+    {
+      "pergunta": "Qual informação diz para qual programa a mensagem vai dentro da máquina?",
+      "opcoes": [
+        "O endereço IP",
+        "A porta",
+        "O endereço MAC"
+      ],
+      "correta": 1,
+      "explicacao": "O IP leva até a máquina; a porta escolhe o programa."
+    },
+    {
+      "pergunta": "Quantas máquinas cabem em uma rede /24?",
+      "opcoes": [
+        "24",
+        "254",
+        "65.535"
+      ],
+      "correta": 1,
+      "explicacao": "Um /24 deixa 8 bits para as máquinas: 256 endereços, menos o da rede e o de broadcast."
+    },
+    {
+      "pergunta": "Qual a ordem do aperto de mão TCP?",
+      "opcoes": [
+        "SYN, SYN-ACK, ACK",
+        "ACK, SYN, RST",
+        "GET, 200, OK"
+      ],
+      "correta": 0,
+      "explicacao": "O cliente manda SYN, o servidor responde SYN-ACK e o cliente confirma com ACK."
+    },
+    {
+      "pergunta": "Qual porta é usada pelo HTTPS?",
+      "opcoes": [
+        "80",
+        "443",
+        "22"
+      ],
+      "correta": 1,
+      "explicacao": "80 é HTTP, 443 é HTTPS e 22 é SSH."
+    },
+    {
+      "pergunta": "Qual comando mostra o gateway da sua rede?",
+      "opcoes": [
+        "ip route",
+        "dig",
+        "ss -tulpn"
+      ],
+      "correta": 0,
+      "explicacao": "A linha 'default via' do ip route mostra o gateway."
+    }
   ]
 }

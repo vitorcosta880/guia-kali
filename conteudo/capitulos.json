@@ -10,5 +10,6 @@
   {"id": "terminal", "parte": "Parte 2 · Começando a usar", "titulo": "Terminal e comandos essenciais", "arquivo": "terminal.md"},
   {"id": "ferramentas", "parte": "Parte 2 · Começando a usar", "titulo": "Categorias de ferramentas", "arquivo": "ferramentas.md"},
   {"id": "laboratorio", "parte": "Parte 2 · Começando a usar", "titulo": "Laboratório seguro para praticar", "arquivo": "laboratorio.md"},
-  {"id": "proximos", "parte": "Parte 2 · Começando a usar", "titulo": "Próximos capítulos", "arquivo": "proximos.md"}
+  {"id": "redes", "parte": "Parte 3 · Fundamentos", "titulo": "Fundamentos de redes", "arquivo": "redes.md"},
+  {"id": "proximos", "parte": "Parte 3 · Fundamentos", "titulo": "Próximos capítulos", "arquivo": "proximos.md"}
 ]

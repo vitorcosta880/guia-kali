@@ -40,10 +40,10 @@ try {
     assert.equal(await page.getByRole('button', { name: /entendi/i }).count(), 0);
   });
 
-  await etapa('início lista os 12 capítulos em 2 partes', async () => {
+  await etapa('início lista os 13 capítulos em 3 partes', async () => {
     await page.waitForSelector('.cartao-capitulo');
-    assert.equal(await page.locator('.cartao-capitulo').count(), 12);
-    assert.equal(await page.locator('.titulo-parte').count(), 2);
+    assert.equal(await page.locator('.cartao-capitulo').count(), 13);
+    assert.equal(await page.locator('.titulo-parte').count(), 3);
   });
 
   await etapa('capítulo renderiza markdown e tarefa marcada persiste', async () => {
