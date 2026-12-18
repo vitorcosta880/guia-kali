@@ -1,0 +1,29 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { agruparPorParte } from '../js/partes.js';
+
+test('agrupa na ordem em que as partes aparecem e numera os capitulos em sequencia', () => {
+  const caps = [
+    { id: 'a', parte: 'Conhecendo o Kali' },
+    { id: 'b', parte: 'Conhecendo o Kali' },
+    { id: 'c', parte: 'Começando a usar' },
+  ];
+  assert.deepEqual(agruparPorParte(caps), [
+    { parte: 'Conhecendo o Kali', capitulos: [{ id: 'a', parte: 'Conhecendo o Kali', numero: 1 }, { id: 'b', parte: 'Conhecendo o Kali', numero: 2 }] },
+    { parte: 'Começando a usar', capitulos: [{ id: 'c', parte: 'Começando a usar', numero: 3 }] },
+  ]);
+});
+
+test('capitulo sem parte vai para "Outros capítulos"', () => {
+  assert.equal(agruparPorParte([{ id: 'x' }])[0].parte, 'Outros capítulos');
+});
+
+test('capitulos.json: ids unicos, todo capitulo tem parte e arquivo existente', () => {
+  const caps = JSON.parse(readFileSync(new URL('../conteudo/capitulos.json', import.meta.url)));
+  assert.equal(new Set(caps.map((c) => c.id)).size, caps.length);
+  for (const c of caps) {
+    assert.ok(c.parte, c.id);
+    readFileSync(new URL(`../conteudo/capitulos/${c.arquivo}`, import.meta.url));
+  }
+});

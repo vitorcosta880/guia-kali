@@ -4,6 +4,7 @@ import { criarProgresso, armazenamentoPadrao } from './progresso.js';
 import { buscar } from './busca.js';
 import { contarTarefas, textoProgresso } from './tarefas.js';
 import { corrigir } from './teste.js';
+import { agruparPorParte } from './partes.js';
 
 const app = document.getElementById('app');
 const progresso = criarProgresso();
@@ -57,17 +58,20 @@ function naoEncontrado(titulo) {
 async function telaInicio() {
   const lista = await capitulos();
   const textos = await Promise.all(lista.map(textoCapitulo));
-  const itens = lista.map((c, i) => {
-    const total = contarTarefas(textos[i]);
+  const textoDe = new Map(lista.map((c, i) => [c.id, textos[i]]));
+  const cartao = (c) => {
+    const total = contarTarefas(textoDe.get(c.id));
     const feitas = Math.min(progresso.contar(c.id), total);
     const fim = total > 0 && feitas === total ? ' concluido' : '';
     return `<li class="cartao-capitulo${fim}"><a href="#/capitulo/${c.id}">
-      <span class="numero">${String(i + 1).padStart(2, '0')}</span>
+      <span class="numero">${String(c.numero).padStart(2, '0')}</span>
       <h2>${escapar(c.titulo)}</h2>${barra(feitas, total)}</a></li>`;
-  }).join('');
+  };
+  const itens = agruparPorParte(lista).map((g) => `<section class="parte"><h2 class="titulo-parte">${escapar(g.parte)}</h2>
+    <ol class="lista-capitulos">${g.capitulos.map(cartao).join('')}</ol></section>`).join('');
   app.innerHTML = `<section class="abertura"><h1>Guia de Kali Linux</h1>
-    <p>Do zero ao laboratório: o que é o Kali, como instalar, comandos essenciais e onde praticar com segurança. Marque as tarefas de cada capítulo e acompanhe seu progresso.</p></section>
-    <ol class="lista-capitulos">${itens}</ol>
+    <p>Do zero ao laboratório: o que é o Kali, como ele surgiu, como instalar, comandos essenciais e onde praticar com segurança. Marque as tarefas de cada capítulo e acompanhe seu progresso.</p></section>
+    ${itens}
     <div class="acoes-inicio" id="acoes-inicio"><button type="button" class="botao discreto" id="zerar">Zerar progresso</button></div>`;
   document.getElementById('zerar').addEventListener('click', () => {
     const caixa = document.getElementById('acoes-inicio');

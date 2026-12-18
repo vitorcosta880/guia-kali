@@ -1,11 +1,14 @@
 [
-  {"id": "o-que-e", "titulo": "O que é o Kali Linux", "arquivo": "o-que-e.md"},
-  {"id": "etica", "titulo": "Ética e legalidade", "arquivo": "etica.md"},
-  {"id": "instalar", "titulo": "Formas de instalar", "arquivo": "instalar.md"},
-  {"id": "vm", "titulo": "Instalação em máquina virtual", "arquivo": "vm.md"},
-  {"id": "primeiros-passos", "titulo": "Primeiros passos após instalar", "arquivo": "primeiros-passos.md"},
-  {"id": "terminal", "titulo": "Terminal e comandos essenciais", "arquivo": "terminal.md"},
-  {"id": "ferramentas", "titulo": "Categorias de ferramentas", "arquivo": "ferramentas.md"},
-  {"id": "laboratorio", "titulo": "Laboratório seguro para praticar", "arquivo": "laboratorio.md"},
-  {"id": "proximos", "titulo": "Próximos capítulos", "arquivo": "proximos.md"}
+  {"id": "o-que-e", "parte": "Parte 1 · Conhecendo o Kali", "titulo": "O que é o Kali Linux", "arquivo": "o-que-e.md"},
+  {"id": "historia", "parte": "Parte 1 · Conhecendo o Kali", "titulo": "Como o Kali surgiu", "arquivo": "historia.md"},
+  {"id": "por-dentro", "parte": "Parte 1 · Conhecendo o Kali", "titulo": "Como o Kali funciona por dentro", "arquivo": "por-dentro.md"},
+  {"id": "edicoes", "parte": "Parte 1 · Conhecendo o Kali", "titulo": "Edições, versões e plataformas", "arquivo": "edicoes.md"},
+  {"id": "etica", "parte": "Parte 2 · Começando a usar", "titulo": "Ética e legalidade", "arquivo": "etica.md"},
+  {"id": "instalar", "parte": "Parte 2 · Começando a usar", "titulo": "Formas de instalar", "arquivo": "instalar.md"},
+  {"id": "vm", "parte": "Parte 2 · Começando a usar", "titulo": "Instalação em máquina virtual", "arquivo": "vm.md"},
+  {"id": "primeiros-passos", "parte": "Parte 2 · Começando a usar", "titulo": "Primeiros passos após instalar", "arquivo": "primeiros-passos.md"},
+  {"id": "terminal", "parte": "Parte 2 · Começando a usar", "titulo": "Terminal e comandos essenciais", "arquivo": "terminal.md"},
+  {"id": "ferramentas", "parte": "Parte 2 · Começando a usar", "titulo": "Categorias de ferramentas", "arquivo": "ferramentas.md"},
+  {"id": "laboratorio", "parte": "Parte 2 · Começando a usar", "titulo": "Laboratório seguro para praticar", "arquivo": "laboratorio.md"},
+  {"id": "proximos", "parte": "Parte 2 · Começando a usar", "titulo": "Próximos capítulos", "arquivo": "proximos.md"}
 ]
