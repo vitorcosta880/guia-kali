@@ -1,23 +1,164 @@
 [
-  {"id": "o-que-e", "parte": "Parte 1 · Conhecendo o Kali", "titulo": "O que é o Kali Linux", "arquivo": "o-que-e.md"},
-  {"id": "historia", "parte": "Parte 1 · Conhecendo o Kali", "titulo": "Como o Kali surgiu", "arquivo": "historia.md"},
-  {"id": "por-dentro", "parte": "Parte 1 · Conhecendo o Kali", "titulo": "Como o Kali funciona por dentro", "arquivo": "por-dentro.md"},
-  {"id": "edicoes", "parte": "Parte 1 · Conhecendo o Kali", "titulo": "Edições, versões e plataformas", "arquivo": "edicoes.md"},
-  {"id": "etica", "parte": "Parte 2 · Começando a usar", "titulo": "Ética e legalidade", "arquivo": "etica.md"},
-  {"id": "instalar", "parte": "Parte 2 · Começando a usar", "titulo": "Formas de instalar", "arquivo": "instalar.md"},
-  {"id": "vm", "parte": "Parte 2 · Começando a usar", "titulo": "Instalação em máquina virtual", "arquivo": "vm.md"},
-  {"id": "primeiros-passos", "parte": "Parte 2 · Começando a usar", "titulo": "Primeiros passos após instalar", "arquivo": "primeiros-passos.md"},
-  {"id": "terminal", "parte": "Parte 2 · Começando a usar", "titulo": "Terminal e comandos essenciais", "arquivo": "terminal.md"},
-  {"id": "ferramentas", "parte": "Parte 2 · Começando a usar", "titulo": "Categorias de ferramentas", "arquivo": "ferramentas.md"},
-  {"id": "laboratorio", "parte": "Parte 2 · Começando a usar", "titulo": "Laboratório seguro para praticar", "arquivo": "laboratorio.md"},
-  {"id": "redes", "parte": "Parte 3 · O pentest na prática", "titulo": "Fundamentos de redes", "arquivo": "redes.md"},
-  {"id": "nmap", "parte": "Parte 3 · O pentest na prática", "titulo": "Reconhecimento com nmap", "arquivo": "nmap.md"},
-  {"id": "enumeracao", "parte": "Parte 3 · O pentest na prática", "titulo": "Enumeração de serviços", "arquivo": "enumeracao.md"},
-  {"id": "trafego", "parte": "Parte 3 · O pentest na prática", "titulo": "Análise de tráfego", "arquivo": "trafego.md"},
-  {"id": "web", "parte": "Parte 3 · O pentest na prática", "titulo": "Testes web", "arquivo": "web.md"},
-  {"id": "senhas", "parte": "Parte 3 · O pentest na prática", "titulo": "Ataques a senhas", "arquivo": "senhas.md"},
-  {"id": "metasploit", "parte": "Parte 3 · O pentest na prática", "titulo": "Exploração com Metasploit", "arquivo": "metasploit.md"},
-  {"id": "escalacao", "parte": "Parte 3 · O pentest na prática", "titulo": "Escalação de privilégios", "arquivo": "escalacao.md"},
-  {"id": "relatorio", "parte": "Parte 3 · O pentest na prática", "titulo": "Escrita de relatório", "arquivo": "relatorio.md"},
-  {"id": "proximos", "parte": "Parte 3 · O pentest na prática", "titulo": "Para onde ir agora", "arquivo": "proximos.md"}
+  {
+    "id": "o-que-e",
+    "parte": "Parte 1 · Conhecendo o Kali",
+    "titulo": "O que é o Kali Linux",
+    "arquivo": "o-que-e.md"
+  },
+  {
+    "id": "historia",
+    "parte": "Parte 1 · Conhecendo o Kali",
+    "titulo": "Como o Kali surgiu",
+    "arquivo": "historia.md"
+  },
+  {
+    "id": "por-dentro",
+    "parte": "Parte 1 · Conhecendo o Kali",
+    "titulo": "Como o Kali funciona por dentro",
+    "arquivo": "por-dentro.md"
+  },
+  {
+    "id": "edicoes",
+    "parte": "Parte 1 · Conhecendo o Kali",
+    "titulo": "Edições, versões e plataformas",
+    "arquivo": "edicoes.md"
+  },
+  {
+    "id": "etica",
+    "parte": "Parte 2 · Começando a usar",
+    "titulo": "Ética e legalidade",
+    "arquivo": "etica.md"
+  },
+  {
+    "id": "instalar",
+    "parte": "Parte 2 · Começando a usar",
+    "titulo": "Formas de instalar",
+    "arquivo": "instalar.md"
+  },
+  {
+    "id": "vm",
+    "parte": "Parte 2 · Começando a usar",
+    "titulo": "Instalação em máquina virtual",
+    "arquivo": "vm.md"
+  },
+  {
+    "id": "primeiros-passos",
+    "parte": "Parte 2 · Começando a usar",
+    "titulo": "Primeiros passos após instalar",
+    "arquivo": "primeiros-passos.md"
+  },
+  {
+    "id": "terminal",
+    "parte": "Parte 2 · Começando a usar",
+    "titulo": "Terminal e comandos essenciais",
+    "arquivo": "terminal.md"
+  },
+  {
+    "id": "ferramentas",
+    "parte": "Parte 2 · Começando a usar",
+    "titulo": "Categorias de ferramentas",
+    "arquivo": "ferramentas.md"
+  },
+  {
+    "id": "laboratorio",
+    "parte": "Parte 2 · Começando a usar",
+    "titulo": "Laboratório seguro para praticar",
+    "arquivo": "laboratorio.md"
+  },
+  {
+    "id": "redes",
+    "parte": "Parte 3 · O pentest na prática",
+    "titulo": "Fundamentos de redes",
+    "arquivo": "redes.md"
+  },
+  {
+    "id": "nmap",
+    "parte": "Parte 3 · O pentest na prática",
+    "titulo": "Reconhecimento com nmap",
+    "arquivo": "nmap.md"
+  },
+  {
+    "id": "enumeracao",
+    "parte": "Parte 3 · O pentest na prática",
+    "titulo": "Enumeração de serviços",
+    "arquivo": "enumeracao.md"
+  },
+  {
+    "id": "trafego",
+    "parte": "Parte 3 · O pentest na prática",
+    "titulo": "Análise de tráfego",
+    "arquivo": "trafego.md"
+  },
+  {
+    "id": "web",
+    "parte": "Parte 3 · O pentest na prática",
+    "titulo": "Testes web",
+    "arquivo": "web.md"
+  },
+  {
+    "id": "senhas",
+    "parte": "Parte 3 · O pentest na prática",
+    "titulo": "Ataques a senhas",
+    "arquivo": "senhas.md"
+  },
+  {
+    "id": "metasploit",
+    "parte": "Parte 3 · O pentest na prática",
+    "titulo": "Exploração com Metasploit",
+    "arquivo": "metasploit.md"
+  },
+  {
+    "id": "escalacao",
+    "parte": "Parte 3 · O pentest na prática",
+    "titulo": "Escalação de privilégios",
+    "arquivo": "escalacao.md"
+  },
+  {
+    "id": "relatorio",
+    "parte": "Parte 3 · O pentest na prática",
+    "titulo": "Escrita de relatório",
+    "arquivo": "relatorio.md"
+  },
+  {
+    "id": "receituario",
+    "parte": "Parte 4 · Receituário por ferramenta",
+    "titulo": "Receituário por ferramenta",
+    "arquivo": "receituario.md"
+  },
+  {
+    "id": "ex-recon",
+    "parte": "Parte 5 · Exercícios",
+    "titulo": "Exercício 1 · Recon e enumeração",
+    "arquivo": "ex-recon.md"
+  },
+  {
+    "id": "ex-trafego",
+    "parte": "Parte 5 · Exercícios",
+    "titulo": "Exercício 2 · Senha em texto puro",
+    "arquivo": "ex-trafego.md"
+  },
+  {
+    "id": "ex-web",
+    "parte": "Parte 5 · Exercícios",
+    "titulo": "Exercício 3 · Falha em aplicação web",
+    "arquivo": "ex-web.md"
+  },
+  {
+    "id": "ex-senhas",
+    "parte": "Parte 5 · Exercícios",
+    "titulo": "Exercício 4 · Quebra de senha",
+    "arquivo": "ex-senhas.md"
+  },
+  {
+    "id": "ex-exploracao",
+    "parte": "Parte 5 · Exercícios",
+    "titulo": "Exercício 5 · Exploração até root",
+    "arquivo": "ex-exploracao.md"
+  },
+  {
+    "id": "proximos",
+    "parte": "Parte 6 · Depois do guia",
+    "titulo": "Para onde ir agora",
+    "arquivo": "proximos.md"
+  }
 ]

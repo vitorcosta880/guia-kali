@@ -84,3 +84,25 @@ test('capitulo de relatorio vem logo depois de escalacao e antes de proximos', (
   assert.equal(caps[i - 1]?.id, 'escalacao');
   assert.equal(caps.at(-1).id, 'proximos');
 });
+
+test('receituario fica na Parte 4, logo depois de relatorio', () => {
+  const caps = JSON.parse(readFileSync(new URL('../conteudo/capitulos.json', import.meta.url)));
+  const i = caps.findIndex((c) => c.id === 'receituario');
+  assert.equal(caps[i - 1]?.id, 'relatorio');
+  assert.ok(caps[i].parte.startsWith('Parte 4'));
+});
+
+test('ha cinco exercicios na Parte 5, logo depois do receituario', () => {
+  const caps = JSON.parse(readFileSync(new URL('../conteudo/capitulos.json', import.meta.url)));
+  const ex = caps.filter((c) => c.parte.startsWith('Parte 5'));
+  assert.equal(ex.length, 5);
+  assert.ok(ex.every((c) => c.id.startsWith('ex-')));
+  const i = caps.findIndex((c) => c.id === ex[0].id);
+  assert.equal(caps[i - 1]?.id, 'receituario');
+});
+
+test('proximos fica sozinho na Parte 6 e por ultimo', () => {
+  const caps = JSON.parse(readFileSync(new URL('../conteudo/capitulos.json', import.meta.url)));
+  assert.equal(caps.at(-1).id, 'proximos');
+  assert.ok(caps.at(-1).parte.startsWith('Parte 6'));
+});
