@@ -102,6 +102,9 @@ article li:has(> input:checked) { color: var(--suave); text-decoration: line-thr
 .exemplo { display: flex; align-items: center; gap: .5rem; background: #0a0d12; border-radius: 6px; padding: .4rem .4rem .4rem .75rem; }
 .exemplo code { flex: 1; font: .88rem var(--mono); color: #c9f5da; overflow-x: auto; white-space: nowrap; }
 .vazio { color: var(--suave); text-align: center; padding: 2rem; }
+.grupo-apps + .grupo-apps { margin-top: 1.8rem; }
+.titulo-grupo { display: flex; align-items: baseline; gap: .6rem; font-size: 1.05rem; margin: 0 0 .7rem; padding-bottom: .4rem; border-bottom: 1px solid var(--borda); }
+.conta-grupo { font: 600 .78rem var(--mono); color: var(--verde); }
 
 /* Teste */
 .questao { background: var(--painel); border: 1px solid var(--borda); border-radius: 10px; padding: 1rem 1.25rem; margin: 0 0 1rem; }

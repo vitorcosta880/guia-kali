@@ -173,25 +173,38 @@ async function telaAplicacoes() {
     <p class="progresso-texto">As principais ferramentas por categoria, com um exemplo de uso. Busque pelo nome, pela categoria ou pelo que ela faz. Ex.: "wireless", "senha", "forense".</p>
     <input type="search" class="campo-busca" placeholder="buscar aplicação…" aria-label="Buscar aplicação" autocomplete="off">
     <p class="contagem-apps" aria-live="polite"></p>
-    <ul class="lista-comandos"></ul>`;
+    <div class="grupos-apps"></div>`;
   const campo = app.querySelector('.campo-busca');
-  const ul = app.querySelector('.lista-comandos');
+  const area = app.querySelector('.grupos-apps');
   const contagem = app.querySelector('.contagem-apps');
+  const ordemCategorias = [...new Set(apps.map((a) => a.categoria))];
+  const cartao = (c) => {
+    const li = document.createElement('li');
+    li.className = 'item-comando';
+    li.innerHTML = `<header><code class="nome">${escapar(c.comando)}</code></header>
+      <p>${escapar(c.descricao)}</p><div class="exemplo"><code>${escapar(c.exemplo)}</code></div>`;
+    li.querySelector('.exemplo').append(botaoCopiar(c.exemplo));
+    return li;
+  };
   const desenhar = () => {
     const achados = buscar(apps, campo.value);
-    ul.replaceChildren();
+    area.replaceChildren();
     contagem.textContent = `${achados.length} de ${apps.length} aplicações`;
     if (achados.length === 0) {
-      ul.innerHTML = '<li class="vazio">Nenhuma aplicação encontrada.</li>';
+      area.innerHTML = '<p class="vazio">Nenhuma aplicação encontrada.</p>';
       return;
     }
-    for (const c of achados) {
-      const li = document.createElement('li');
-      li.className = 'item-comando';
-      li.innerHTML = `<header><code class="nome">${escapar(c.comando)}</code><span class="categoria">${escapar(c.categoria)}</span></header>
-        <p>${escapar(c.descricao)}</p><div class="exemplo"><code>${escapar(c.exemplo)}</code></div>`;
-      li.querySelector('.exemplo').append(botaoCopiar(c.exemplo));
-      ul.append(li);
+    for (const cat of ordemCategorias) {
+      const doGrupo = achados.filter((c) => c.categoria === cat);
+      if (doGrupo.length === 0) continue;
+      const sec = document.createElement('section');
+      sec.className = 'grupo-apps';
+      sec.innerHTML = `<h2 class="titulo-grupo">${escapar(cat)} <span class="conta-grupo">${doGrupo.length}</span></h2>`;
+      const ul = document.createElement('ul');
+      ul.className = 'lista-comandos';
+      for (const c of doGrupo) ul.append(cartao(c));
+      sec.append(ul);
+      area.append(sec);
     }
   };
   campo.addEventListener('input', desenhar);
