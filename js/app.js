@@ -166,6 +166,39 @@ async function telaComandos() {
   campo.focus();
 }
 
+async function telaAplicacoes() {
+  const brutos = await carregar('conteudo/aplicacoes.json');
+  const apps = brutos.map((a) => ({ comando: a.nome, categoria: a.categoria, descricao: a.descricao, exemplo: a.uso }));
+  app.innerHTML = `<h1>Aplicações do Kali</h1>
+    <p class="progresso-texto">As principais ferramentas por categoria, com um exemplo de uso. Busque pelo nome, pela categoria ou pelo que ela faz. Ex.: "wireless", "senha", "forense".</p>
+    <input type="search" class="campo-busca" placeholder="buscar aplicação…" aria-label="Buscar aplicação" autocomplete="off">
+    <p class="contagem-apps" aria-live="polite"></p>
+    <ul class="lista-comandos"></ul>`;
+  const campo = app.querySelector('.campo-busca');
+  const ul = app.querySelector('.lista-comandos');
+  const contagem = app.querySelector('.contagem-apps');
+  const desenhar = () => {
+    const achados = buscar(apps, campo.value);
+    ul.replaceChildren();
+    contagem.textContent = `${achados.length} de ${apps.length} aplicações`;
+    if (achados.length === 0) {
+      ul.innerHTML = '<li class="vazio">Nenhuma aplicação encontrada.</li>';
+      return;
+    }
+    for (const c of achados) {
+      const li = document.createElement('li');
+      li.className = 'item-comando';
+      li.innerHTML = `<header><code class="nome">${escapar(c.comando)}</code><span class="categoria">${escapar(c.categoria)}</span></header>
+        <p>${escapar(c.descricao)}</p><div class="exemplo"><code>${escapar(c.exemplo)}</code></div>`;
+      li.querySelector('.exemplo').append(botaoCopiar(c.exemplo));
+      ul.append(li);
+    }
+  };
+  campo.addEventListener('input', desenhar);
+  desenhar();
+  campo.focus();
+}
+
 async function telaTeste(id) {
   const [lista, testes] = await Promise.all([capitulos(), carregar('conteudo/testes.json')]);
   const cap = lista.find((c) => c.id === id);
@@ -249,12 +282,13 @@ async function rotear() {
   const partes = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
   const [rota, id] = partes;
   document.querySelectorAll('.topo nav a').forEach((a) => {
-    a.classList.toggle('ativo', a.dataset.rota === (rota === 'comandos' ? 'comandos' : 'inicio'));
+    a.classList.toggle('ativo', a.dataset.rota === (['comandos', 'aplicacoes'].includes(rota) ? rota : 'inicio'));
   });
   try {
     if (!rota) await telaInicio();
     else if (rota === 'capitulo') await telaCapitulo(id);
     else if (rota === 'comandos') await telaComandos();
+    else if (rota === 'aplicacoes') await telaAplicacoes();
     else if (rota === 'teste') await telaTeste(id);
     else naoEncontrado('Página não encontrada');
     const titulo = app.querySelector('h1');

@@ -1,6 +1,6 @@
 // Service worker: guarda os arquivos para o guia funcionar sem internet.
 // Estratégia: tenta a rede primeiro (assim edições aparecem na hora) e usa o cache se estiver offline.
-const VERSAO = 'guia-kali-v13';
+const VERSAO = 'guia-kali-v14';
 const ARQUIVOS = [
   './',
   'index.html',
@@ -15,6 +15,7 @@ const ARQUIVOS = [
   'js/vendor/marked.esm.js',
   'conteudo/capitulos.json',
   'conteudo/comandos.json',
+  'conteudo/aplicacoes.json',
   'conteudo/testes.json',
   'conteudo/capitulos/o-que-e.md',
   'conteudo/capitulos/historia.md',

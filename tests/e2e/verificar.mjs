@@ -86,6 +86,18 @@ try {
     await page.getByText('Nenhum comando encontrado').waitFor();
   });
 
+  await etapa('aba Aplicações lista e filtra ao digitar', async () => {
+    await page.goto(base + '#/aplicacoes');
+    await page.waitForSelector('.item-comando');
+    const total = await page.locator('.item-comando').count();
+    assert.ok(total >= 60, `poucas aplicações: ${total}`);
+    await page.getByRole('searchbox').fill('wireless');
+    const filtrado = await page.locator('.item-comando').count();
+    assert.ok(filtrado > 0 && filtrado < total, `${filtrado} de ${total}`);
+    await page.getByRole('searchbox').fill('xyzxyz');
+    await page.getByText('Nenhuma aplicação encontrada').waitFor();
+  });
+
   await etapa('teste exige todas as respostas e depois mostra a nota', async () => {
     await page.goto(base + '#/teste/vm');
     await page.waitForSelector('.questao');
