@@ -1,5 +1,7 @@
 # Guia Kali Linux
 
+**Acesse online:** https://vitorcosta880.github.io/guia-kali/
+
 Guia de estudo de Kali Linux em português, que roda no navegador e funciona offline.
 
 - Capítulos em Markdown com tarefas que você marca (o progresso fica salvo no navegador)
