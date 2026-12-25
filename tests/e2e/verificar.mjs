@@ -98,6 +98,19 @@ try {
     await page.getByText('Nenhuma aplicação encontrada').waitFor();
   });
 
+  await etapa('aba Como fazer abre um playbook e mostra os passos', async () => {
+    await page.goto(base + '#/como-fazer');
+    await page.waitForSelector('.playbook');
+    const total = await page.locator('.playbook').count();
+    assert.ok(total >= 6, `poucos playbooks: ${total}`);
+    const primeiro = page.locator('.playbook').first();
+    assert.ok(await primeiro.locator('.passo').count() >= 2);
+    assert.equal(await primeiro.locator('.passo').first().isVisible(), false);
+    await primeiro.locator('summary').click();
+    assert.equal(await primeiro.locator('.passo').first().isVisible(), true);
+    assert.ok(await primeiro.locator('.passo .botao-copiar').count() >= 2);
+  });
+
   await etapa('teste exige todas as respostas e depois mostra a nota', async () => {
     await page.goto(base + '#/teste/vm');
     await page.waitForSelector('.questao');

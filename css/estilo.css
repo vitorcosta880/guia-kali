@@ -106,6 +106,23 @@ article li:has(> input:checked) { color: var(--suave); text-decoration: line-thr
 .titulo-grupo { display: flex; align-items: baseline; gap: .6rem; font-size: 1.05rem; margin: 0 0 .7rem; padding-bottom: .4rem; border-bottom: 1px solid var(--borda); }
 .conta-grupo { font: 600 .78rem var(--mono); color: var(--verde); }
 
+/* Como fazer (playbooks) */
+.lista-playbooks { display: grid; gap: .7rem; }
+.playbook { background: var(--painel); border: 1px solid var(--borda); border-radius: 10px; overflow: hidden; }
+.playbook[open] { border-color: var(--verde); }
+.playbook summary { cursor: pointer; padding: 1rem 1.2rem; display: flex; flex-direction: column; gap: .2rem; list-style: none; }
+.playbook summary::-webkit-details-marker { display: none; }
+.playbook summary::before { content: "▸"; color: var(--verde); margin-right: .5rem; font-size: .85rem; }
+.playbook[open] summary::before { content: "▾"; }
+.pb-titulo { font-weight: 600; font-size: 1.08rem; }
+.pb-objetivo { color: var(--suave); font-size: .92rem; padding-left: 1.35rem; }
+.pb-aviso { margin: 0 1.2rem; padding: .6rem .8rem; background: rgba(244,112,103,.08); border: 1px solid rgba(244,112,103,.35); border-radius: 8px; color: var(--texto); font-size: .9rem; }
+.passos { margin: 1rem 1.2rem 1.3rem; padding-left: 1.4rem; display: grid; gap: 1rem; }
+.passo::marker { color: var(--verde); font-weight: 700; }
+.passo-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .4rem; }
+.passo-titulo { font-weight: 600; }
+.passo-nota { margin: .45rem 0 0; color: var(--suave); font-size: .9rem; }
+
 /* Teste */
 .questao { background: var(--painel); border: 1px solid var(--borda); border-radius: 10px; padding: 1rem 1.25rem; margin: 0 0 1rem; }
 .questao legend { font-weight: 600; padding: 0; float: left; width: 100%; margin-bottom: .5rem; }

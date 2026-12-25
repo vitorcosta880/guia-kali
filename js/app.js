@@ -212,6 +212,28 @@ async function telaAplicacoes() {
   campo.focus();
 }
 
+async function telaComoFazer() {
+  const playbooks = await carregar('conteudo/comofazer.json');
+  app.innerHTML = `<h1>Como fazer</h1>
+    <p class="progresso-texto">Objetivos práticos em passos, dizendo qual ferramenta usar em cada etapa. Clique em um para abrir.</p>
+    <div class="lista-playbooks"></div>`;
+  const area = app.querySelector('.lista-playbooks');
+  for (const pb of playbooks) {
+    const det = document.createElement('details');
+    det.className = 'playbook';
+    const passos = pb.passos.map((p) => `<li class="passo">
+        <div class="passo-topo"><span class="passo-titulo">${escapar(p.titulo)}</span><span class="categoria">${escapar(p.ferramenta)}</span></div>
+        <div class="exemplo"><code>${escapar(p.comando)}</code></div>
+        ${p.nota ? `<p class="passo-nota">${escapar(p.nota)}</p>` : ''}
+      </li>`).join('');
+    det.innerHTML = `<summary><span class="pb-titulo">${escapar(pb.titulo)}</span><span class="pb-objetivo">${escapar(pb.objetivo)}</span></summary>
+      ${pb.aviso ? `<p class="pb-aviso">⚠️ ${escapar(pb.aviso)}</p>` : ''}
+      <ol class="passos">${passos}</ol>`;
+    det.querySelectorAll('.passo .exemplo').forEach((div, i) => div.append(botaoCopiar(pb.passos[i].comando)));
+    area.append(det);
+  }
+}
+
 async function telaTeste(id) {
   const [lista, testes] = await Promise.all([capitulos(), carregar('conteudo/testes.json')]);
   const cap = lista.find((c) => c.id === id);
@@ -295,13 +317,14 @@ async function rotear() {
   const partes = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
   const [rota, id] = partes;
   document.querySelectorAll('.topo nav a').forEach((a) => {
-    a.classList.toggle('ativo', a.dataset.rota === (['comandos', 'aplicacoes'].includes(rota) ? rota : 'inicio'));
+    a.classList.toggle('ativo', a.dataset.rota === (['comandos', 'aplicacoes', 'como-fazer'].includes(rota) ? rota : 'inicio'));
   });
   try {
     if (!rota) await telaInicio();
     else if (rota === 'capitulo') await telaCapitulo(id);
     else if (rota === 'comandos') await telaComandos();
     else if (rota === 'aplicacoes') await telaAplicacoes();
+    else if (rota === 'como-fazer') await telaComoFazer();
     else if (rota === 'teste') await telaTeste(id);
     else naoEncontrado('Página não encontrada');
     const titulo = app.querySelector('h1');
