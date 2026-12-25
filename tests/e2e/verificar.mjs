@@ -32,6 +32,18 @@ async function etapa(nome, fn) {
   console.log('ok -', nome);
 }
 
+// Re-tenta uma condição até ela virar verdadeira ou estourar o tempo.
+// Substitui asserções de um instante só (count/isVisible/isChecked), que não esperam.
+async function ate(descricao, condicao, timeout = 5000) {
+  const fim = Date.now() + timeout;
+  let ultimoErro;
+  for (;;) {
+    try { if (await condicao()) return; } catch (e) { ultimoErro = e; }
+    if (Date.now() > fim) throw new Error(`condição não atingida: ${descricao}${ultimoErro ? ` (${ultimoErro.message})` : ''}`);
+    await new Promise((r) => setTimeout(r, 100));
+  }
+}
+
 try {
   await etapa('aviso de ética aparece na primeira visita e some ao aceitar', async () => {
     await page.goto(base);
@@ -41,21 +53,18 @@ try {
   });
 
   await etapa('início lista os 27 capítulos em 6 partes', async () => {
-    await page.waitForSelector('.cartao-capitulo');
-    assert.equal(await page.locator('.cartao-capitulo').count(), 27);
-    assert.equal(await page.locator('.titulo-parte').count(), 6);
+    await ate('27 cartões de capítulo', async () => await page.locator('.cartao-capitulo').count() === 27);
+    await ate('6 títulos de parte', async () => await page.locator('.titulo-parte').count() === 6);
   });
 
   await etapa('capítulo renderiza markdown e tarefa marcada persiste', async () => {
     await page.goto(base + '#/capitulo/vm');
-    await page.waitForSelector('article h1');
     const caixas = page.locator('article input[type=checkbox]');
-    assert.equal(await caixas.count(), 5);
+    await ate('5 caixas de tarefa', async () => await caixas.count() === 5);
     await caixas.nth(1).check();
     await page.reload();
-    await page.waitForSelector('article h1');
-    assert.equal(await page.locator('article input[type=checkbox]').nth(1).isChecked(), true);
-    assert.match(await page.locator('.progresso-texto').first().innerText(), /1 de 5 tarefas/);
+    await ate('a tarefa marcada continua marcada', async () => await page.locator('article input[type=checkbox]').nth(1).isChecked());
+    await ate('o progresso mostra 1 de 5', async () => /1 de 5 tarefas/.test(await page.locator('.progresso-texto').first().innerText()));
   });
 
   await etapa('blocos de código têm botão copiar', async () => {
@@ -64,50 +73,52 @@ try {
 
   await etapa('início mostra o progresso do capítulo', async () => {
     await page.goto(base + '#/');
-    await page.waitForSelector('.cartao-capitulo');
-    assert.match(await page.locator('.cartao-capitulo', { hasText: 'máquina virtual' }).innerText(), /1 de 5 tarefas/);
+    const cartao = page.locator('.cartao-capitulo', { hasText: 'máquina virtual' });
+    await ate('o cartão mostra 1 de 5', async () => /1 de 5 tarefas/.test(await cartao.innerText()));
   });
 
   await etapa('zerar progresso pede confirmação na própria página', async () => {
     await page.getByRole('button', { name: 'Zerar progresso' }).click();
     await page.getByRole('button', { name: /sim, apagar/i }).click();
-    await page.waitForSelector('.cartao-capitulo');
-    assert.match(await page.locator('.cartao-capitulo', { hasText: 'máquina virtual' }).innerText(), /0 de 5 tarefas/);
+    const cartao = page.locator('.cartao-capitulo', { hasText: 'máquina virtual' });
+    await ate('o cartão volta a 0 de 5', async () => /0 de 5 tarefas/.test(await cartao.innerText()));
   });
 
   await etapa('busca de comandos filtra ao digitar', async () => {
     await page.goto(base + '#/comandos');
-    await page.waitForSelector('.item-comando');
+    await ate('a cola de comandos carrega', async () => await page.locator('.item-comando').count() > 0);
     const total = await page.locator('.item-comando').count();
     await page.getByRole('searchbox').fill('SENHA');
-    const filtrado = await page.locator('.item-comando').count();
-    assert.ok(filtrado > 0 && filtrado < total, `${filtrado} de ${total}`);
+    await ate('a busca estreita a lista', async () => {
+      const f = await page.locator('.item-comando').count();
+      return f > 0 && f < total;
+    });
     await page.getByRole('searchbox').fill('xyzxyz');
     await page.getByText('Nenhum comando encontrado').waitFor();
   });
 
   await etapa('aba Aplicações lista e filtra ao digitar', async () => {
     await page.goto(base + '#/aplicacoes');
-    await page.waitForSelector('.item-comando');
+    await ate('a lista de aplicações carrega', async () => await page.locator('.item-comando').count() > 0);
     const total = await page.locator('.item-comando').count();
     assert.ok(total >= 60, `poucas aplicações: ${total}`);
     await page.getByRole('searchbox').fill('wireless');
-    const filtrado = await page.locator('.item-comando').count();
-    assert.ok(filtrado > 0 && filtrado < total, `${filtrado} de ${total}`);
+    await ate('a busca estreita as aplicações', async () => {
+      const f = await page.locator('.item-comando').count();
+      return f > 0 && f < total;
+    });
     await page.getByRole('searchbox').fill('xyzxyz');
     await page.getByText('Nenhuma aplicação encontrada').waitFor();
   });
 
   await etapa('aba Como fazer abre um playbook e mostra os passos', async () => {
     await page.goto(base + '#/como-fazer');
-    await page.waitForSelector('.playbook');
-    const total = await page.locator('.playbook').count();
-    assert.ok(total >= 6, `poucos playbooks: ${total}`);
+    await ate('pelo menos 6 playbooks', async () => await page.locator('.playbook').count() >= 6);
     const primeiro = page.locator('.playbook').first();
     assert.ok(await primeiro.locator('.passo').count() >= 2);
-    assert.equal(await primeiro.locator('.passo').first().isVisible(), false);
+    await ate('os passos começam ocultos', async () => !(await primeiro.locator('.passo').first().isVisible()));
     await primeiro.locator('summary').click();
-    assert.equal(await primeiro.locator('.passo').first().isVisible(), true);
+    await ate('os passos aparecem ao abrir', async () => await primeiro.locator('.passo').first().isVisible());
     assert.ok(await primeiro.locator('.passo .botao-copiar').count() >= 2);
   });
 
